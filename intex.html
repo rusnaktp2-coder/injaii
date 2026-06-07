@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match Your Shade - Personal Color & Style Guide</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Dynamic Theme Design Tokens */
+        :root {
+            --bg-color: #fafaf9; /* stone-50 */
+            --bg-light: #f5f5f4; /* stone-100 */
+            --text-color: #1c1917; /* stone-900 */
+            --text-muted: #57534e; /* stone-600 */
+            --border-color: #e7e5e4; /* stone-200 */
+            --card-bg: #ffffff;
+            --card-text: #1c1917;
+            --accent-glow: rgba(217, 119, 6, 0.15);
+        }
+
+        .theme-dark {
+            --bg-color: #0c0a09; /* stone-950 */
+            --bg-light: #1c1917; /* stone-900 */
+            --text-color: #f5f5f4; /* stone-100 */
+            --text-muted: #a8a29e; /* stone-400 */
+            --border-color: #2e2a28; /* stone-800 */
+            --card-bg: #1c1917; /* stone-900 */
+            --card-text: #f5f5f4;
+            --accent-glow: rgba(251, 191, 36, 0.1);
+        }
+
+        .theme-eyecare {
+            --bg-color: #f7eed8; /* soft sepia gold */
+            --bg-light: #ede0c2; /* slightly darker sepia */
+            --text-color: #402f1d; /* deep warm brown */
+            --text-muted: #70583f; /* muted sepia brown */
+            --border-color: #e2cca5;
+            --card-bg: #fdfaf2; /* brightest warm white */
+            --card-text: #402f1d;
+            --accent-glow: rgba(180, 83, 9, 0.15);
+        }
+
+        /* Common class bindings for Dynamic Theme */
+        .custom-card {
+            background-color: var(--card-bg) !important;
+            color: var(--card-text) !important;
+            border-color: var(--border-color) !important;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+        .custom-bg-light {
+            background-color: var(--bg-light) !important;
+            transition: background-color 0.3s;
+        }
+        .custom-border {
+            border-color: var(--border-color) !important;
+            transition: border-color 0.3s;
+        }
+        .custom-text-muted {
+            color: var(--text-muted) !important;
+            transition: color 0.3s;
+        }
+
+        .color-swatch {
+            transition: all 0.2s ease-in-out;
+        }
+        .color-swatch:hover {
+            transform: scale(1.15);
+        }
+    </style>
+</head>
+<body class="selection:bg-amber-100">
+
+    <!-- NAV BAR -->
+    <header class="sticky top-0 z-50 bg-white/80 dark:bg-stone-900/80 backdrop-blur-md border-b custom-border">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <a href="#" class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-500 via-rose-500 to-indigo-600 flex items-center justify-center text-white font-bold text-sm">M</span>
+                <span class="font-semibold text-lg tracking-wide" data-i18n="logo-text">Match Your Shade</span>
+            </a>
+            
+            <!-- Center Nav Links -->
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-medium">
+                <a href="#about" class="hover:text-amber-500 transition-colors" data-i18n="nav-about">Undertone คืออะไร?</a>
+                <a href="#quiz" class="hover:text-amber-500 transition-colors" data-i18n="nav-quiz">วิเคราะห์สีผิว</a>
+                <a href="#tryon" class="hover:text-amber-500 transition-colors" data-i18n="nav-tryon">จำลองสีเสื้อผ้า</a>
+                <a href="#style-guide" class="hover:text-amber-500 transition-colors font-semibold text-amber-600" data-i18n="nav-style">รูปแบบเสื้อผ้าที่ใช่ ✨</a>
+                <a href="#palettes" class="hover:text-amber-500 transition-colors" data-i18n="nav-palettes">พาเลตต์สีแนะนำ</a>
+            </nav>
+
+            <!-- Control Panel (Language & Theme) -->
+            <div class="flex items-center gap-3">
+                <!-- Theme Switcher -->
+                <div class="flex bg-stone-200/50 dark:bg-stone-800/50 p-1 rounded-xl custom-border border">
+                    <button onclick="setTheme('light')" id="btn-theme-light" class="p-1.5 rounded-lg text-xs font-semibold bg-white shadow-sm transition-all" title="Light Mode">☀️</button>
+                    <button onclick="setTheme('dark')" id="btn-theme-dark" class="p-1.5 rounded-lg text-xs font-semibold hover:bg-stone-300 dark:hover:bg-stone-700 transition-all" title="Dark Mode">🌙</button>
+                    <button onclick="setTheme('eyecare')" id="btn-theme-eyecare" class="p-1.5 rounded-lg text-xs font-semibold hover:bg-stone-300 dark:hover:bg-stone-700 transition-all" title="Eye Care Mode">👁️</button>
+                </div>
+
+                <!-- Language Selector -->
+                <select id="lang-selector" onchange="changeLanguage(this.value)" class="bg-stone-100 dark:bg-stone-800 border custom-border text-xs font-bold rounded-xl px-2.5 py-2 focus:outline-none cursor-pointer">
+                    <option value="th">🇹🇭 TH</option>
+                    <option value="en">🇺🇸 EN</option>
+                    <option value="zh">🇨🇳 ZH</option>
+                </select>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-btn" class="lg:hidden p-2 text-stone-600 focus:outline-none" aria-label="Toggle Menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-stone-900 border-t custom-border py-4 px-6 flex flex-col gap-4 text-sm font-medium">
+            <a href="#about" class="hover:text-amber-500 transition-colors" onclick="toggleMenu()" data-i18n="nav-about">Undertone คืออะไร?</a>
+            <a href="#quiz" class="hover:text-amber-500 transition-colors" onclick="toggleMenu()" data-i18n="nav-quiz">วิเคราะห์สีผิว</a>
+            <a href="#tryon" class="hover:text-amber-500 transition-colors" onclick="toggleMenu()" data-i18n="nav-tryon">จำลองสีเสื้อผ้า</a>
+            <a href="#style-guide" class="hover:text-amber-500 transition-colors font-semibold text-amber-600" onclick="toggleMenu()" data-i18n="nav-style">รูปแบบเสื้อผ้าที่ใช่ ✨</a>
+            <a href="#palettes" class="hover:text-amber-500 transition-colors" onclick="toggleMenu()" data-i18n="nav-palettes">พาเลตต์สีแนะนำ</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden py-20 px-4 bg-gradient-to-b from-stone-100/50 to-stone-50/50 dark:from-stone-900/40 dark:to-stone-950/20">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <span class="inline-block px-4 py-1.5 mb-6 text-xs font-semibold tracking-widest text-amber-800 uppercase bg-amber-100 dark:bg-amber-950/50 dark:text-amber-300 rounded-full" data-i18n="hero-badge">
+                Personal Color & Style Guide
+            </span>
+            <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-6 leading-tight">
+                <span data-i18n="hero-title-1">ปลดล็อคความมั่นใจ</span><br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 via-rose-500 to-indigo-600" data-i18n="hero-title-2">ค้นหาสไตล์และสีที่ใช่</span> <span data-i18n="hero-title-3">ในแบบคุณ</span>
+            </h1>
+            <p class="text-stone-600 custom-text-muted text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed" data-i18n="hero-desc">
+                เพราะความมั่นใจไม่ได้มาจากแค่สีเสื้อ แต่มาจากโครงสร้างรูปร่างและโอกาสที่เหมาะสม มาร่วมค้นพบเอกลักษณ์ในการแต่งตัวของคุณให้สมบูรณ์แบบที่สุดกันครับ!
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#quiz" class="w-full sm:w-auto px-8 py-4 bg-stone-900 text-white dark:bg-amber-600 dark:hover:bg-amber-500 rounded-xl font-medium shadow-xl hover:bg-stone-800 transition-all text-center" data-i18n="hero-cta-quiz">
+                    วิเคราะห์ Undertone ผิว
+                </a>
+                <a href="#style-guide" class="w-full sm:w-auto px-8 py-4 bg-amber-600 text-white dark:bg-stone-800 dark:hover:bg-stone-700 rounded-xl font-medium shadow-lg hover:bg-amber-700 transition-all text-center" data-i18n="hero-cta-style">
+                    ดูรูปแบบเสื้อผ้าตามรูปร่าง
+                </a>
+            </div>
+        </div>
+
+        <!-- Abstract Decorative Circles -->
+        <div class="absolute top-1/2 left-0 w-72 h-72 bg-rose-200 dark:bg-rose-900 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -translate-y-1/2 -translate-x-12"></div>
+        <div class="absolute top-1/3 right-0 w-80 h-80 bg-amber-200 dark:bg-amber-900 rounded-full mix-blend-multiply filter blur-3xl opacity-25 -translate-y-1/3 translate-x-12"></div>
+    </section>
+
+    <!-- WHAT IS UNDERTONE -->
+    <section id="about" class="py-20 px-4 max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 class="text-3xl font-bold mb-4" data-i18n="about-title">ไขข้อข้องใจ: Undertone คืออะไร?</h2>
+            <p class="custom-text-muted" data-i18n="about-subtitle">ความลับของเสน่ห์ผิวไม่ได้ขึ้นอยู่กับความขาวหรือความคล้ำ แต่อยู่ที่ "โทนสีผิวที่แท้จริง" ใต้ผิวหนังของคุณ</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <!-- Left Side: Conceptual cards -->
+            <div class="space-y-6">
+                <div class="custom-card p-6 rounded-2xl border shadow-sm flex gap-5">
+                    <div class="w-12 h-12 rounded-xl bg-rose-50 dark:bg-rose-950 flex items-center justify-center text-rose-500 shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-lg mb-2" data-i18n="about-card1-title">Skin Tone vs Undertone</h3>
+                        <p class="custom-text-muted text-sm leading-relaxed" data-i18n="about-card1-desc">
+                            <strong>Skin Tone</strong> คือสีผิวชั้นนอกที่เปลี่ยนได้ (ขาวขึ้น คล้ำแดดลง) แต่ <strong>Undertone</strong> คือโทนสีจริงใต้ชั้นผิวหนังที่จะไม่มีวันเปลี่ยนแปลงไปตลอดชีวิตของคุณ
+                        </p>
+                    </div>
+                </div>
+
+                <div class="custom-card p-6 rounded-2xl border shadow-sm flex gap-5">
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950 flex items-center justify-center text-amber-500 shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-lg mb-2" data-i18n="about-card2-title">แต่งตัวให้ดูออร่าพุ่ง</h3>
+                        <p class="custom-text-muted text-sm leading-relaxed" data-i18n="about-card2-desc">
+                            เมื่อใส่เสื้อผ้าที่มีอันเดอร์โทนตรงกับสีผิวจริง จะช่วยพรางความโทรม ขับสีผิวให้ดูสว่าง ดูมีเลือดฝาด และแลดูอ่อนเยาว์อย่างเป็นธรรมชาติ
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Graphic illustration of 3 Undertones -->
+            <div class="custom-card p-8 rounded-3xl border shadow-sm space-y-6">
+                <h3 class="font-semibold text-xl" data-i18n="about-sub-title">3 กลุ่มประเภท Undertone หลัก</h3>
+                
+                <div class="space-y-4">
+                    <!-- Warm -->
+                    <div class="p-4 rounded-xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/50">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-semibold text-amber-900 dark:text-amber-300 text-sm" data-i18n="about-warm-name">Warm Undertone (โทนอุ่น)</span>
+                            <span class="w-3.5 h-3.5 rounded-full bg-amber-500"></span>
+                        </div>
+                        <p class="text-xs text-amber-800 dark:text-stone-300 leading-relaxed" data-i18n="about-warm-desc">ผิวอมเหลือง อมน้ำผึ้ง หรือสีทอง เส้นเลือดที่ข้อมือมักจะมองเห็นเป็นสีเขียว เครื่องประดับทองจะช่วยขับผิวให้ดูเด่นที่สุด</p>
+                    </div>
+                    <!-- Cool -->
+                    <div class="p-4 rounded-xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200/50">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-semibold text-rose-900 dark:text-rose-300 text-sm" data-i18n="about-cool-name">Cool Undertone (โทนเย็น)</span>
+                            <span class="w-3.5 h-3.5 rounded-full bg-indigo-500"></span>
+                        </div>
+                        <p class="text-xs text-rose-800 dark:text-stone-300 leading-relaxed" data-i18n="about-cool-desc">ผิวอมชมพู หรืออมน้ำเงินเล็กน้อย เส้นเลือดที่ข้อมือจะเห็นเป็นสีม่วงหรือน้ำเงิน เครื่องประดับเงินจะดูสวยงามเด่นชัด</p>
+                    </div>
+                    <!-- Neutral -->
+                    <div class="p-4 rounded-xl custom-bg-light border custom-border">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-semibold text-sm" data-i18n="about-neutral-name">Neutral Undertone (โทนกลาง)</span>
+                            <div class="flex gap-1">
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                            </div>
+                        </div>
+                        <p class="text-xs custom-text-muted leading-relaxed" data-i18n="about-neutral-desc">ผิวผสมทั้งชมพูและเหลืองอย่างลงตัว เส้นเลือดมีทั้งสีเขียวและสีม่วงปนกัน ใส่ได้ดีกับทั้งทองและเงิน</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE UNDERTONE QUIZ -->
+    <section id="quiz" class="py-20 px-4 custom-bg-light border-y custom-border">
+        <div class="max-w-3xl mx-auto custom-card rounded-3xl shadow-xl border overflow-hidden">
+            <div class="p-6 md:p-10 bg-stone-900 dark:bg-stone-800 text-white flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-bold" data-i18n="quiz-title">แบบทดสอบวิเคราะห์ Undertone</h2>
+                    <p class="text-stone-400 text-xs mt-1" data-i18n="quiz-sub">ใช้เวลาเพียง 1 นาทีเพื่อค้นหาสีที่เหมาะสมที่สุดของคุณ</p>
+                </div>
+                <div class="bg-stone-800 dark:bg-stone-750 px-3.5 py-1.5 rounded-xl border border-stone-700">
+                    <span id="quiz-progress" class="text-sm font-semibold text-amber-400">คำถาม 1 จาก 4</span>
+                </div>
+            </div>
+
+            <div class="p-6 md:p-10">
+                <!-- QUESTION AREA -->
+                <div id="quiz-question-container">
+                    <h3 id="quiz-question" class="text-xl font-semibold mb-6">1. ลองหงายข้อมือขึ้นมาดูในแสงธรรมชาติ คุณเห็นเส้นเลือดเป็นสีอะไรเป็นหลัก?</h3>
+                    <div id="quiz-choices" class="grid gap-4">
+                        <!-- Choices injected dynamically -->
+                    </div>
+                </div>
+
+                <!-- RESULT AREA (HIDDEN INITIALLY) -->
+                <div id="quiz-result-container" class="hidden text-center py-6">
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-amber-400 to-rose-400 flex items-center justify-center mx-auto mb-6 shadow-lg shadow-amber-200/50">
+                        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <span class="text-sm font-semibold uppercase tracking-widest text-stone-500" data-i18n="quiz-res-badge">ผลการวิเคราะห์ผิวของคุณคือ</span>
+                    <h3 id="result-title" class="text-3xl font-bold mt-2 mb-4">Warm Undertone (ผิวโทนอุ่น)</h3>
+                    <p id="result-description" class="custom-text-muted max-w-lg mx-auto mb-8"></p>
+                    
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        <button onclick="restartQuiz()" class="px-6 py-3 bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 rounded-xl font-medium transition-all text-sm" data-i18n="quiz-btn-restart">
+                            ทำแบบทดสอบอีกครั้ง
+                        </button>
+                        <a id="result-action-btn" href="#tryon" class="px-6 py-3 bg-stone-900 dark:bg-amber-600 hover:bg-stone-800 text-white rounded-xl font-medium transition-all text-sm shadow-md" data-i18n="quiz-btn-go">
+                            ไปดูพาเลตต์ของคุณกันเลย
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE TRY-ON ROOM -->
+    <section id="tryon" class="py-20 px-4 max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 class="text-3xl font-bold mb-4" data-i18n="tryon-title">ห้องลองสีเสื้อจำลอง (Interactive Dressing Room)</h2>
+            <p class="custom-text-muted" data-i18n="tryon-subtitle">กดเลือกกลุ่มอันเดอร์โทน หรือปรับจานสีอิสระ เพื่อสะท้อนความสว่างของเสื้อกับผิวหน้าและชุดสไตล์ต่างๆ ทันที!</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-12 items-stretch">
+            <!-- Sidebar / Palette Controller (5 cols) -->
+            <div class="lg:col-span-5 custom-card p-6 md:p-8 rounded-3xl border shadow-sm flex flex-col justify-between">
+                <div>
+                    <h3 class="font-semibold text-lg mb-4" data-i18n="tryon-select-title">เลือกโทนสีจำลอง</h3>
+                    
+                    <!-- Tabs -->
+                    <div class="grid grid-cols-3 gap-2 p-1.5 bg-stone-100 dark:bg-stone-800 rounded-xl mb-6">
+                        <button onclick="switchTryOnTab('warm')" id="tab-try-warm" class="py-2.5 text-xs font-semibold rounded-lg bg-white dark:bg-stone-700 transition-all focus:outline-none">Warm Tone</button>
+                        <button onclick="switchTryOnTab('cool')" id="tab-try-cool" class="py-2.5 text-xs font-semibold rounded-lg custom-text-muted hover:text-stone-900 transition-all focus:outline-none">Cool Tone</button>
+                        <button onclick="switchTryOnTab('neutral')" id="tab-try-neutral" class="py-2.5 text-xs font-semibold rounded-lg custom-text-muted hover:text-stone-900 transition-all focus:outline-none">Neutral</button>
+                    </div>
+
+                    <!-- Swatches container -->
+                    <div class="space-y-4">
+                        <span class="text-xs font-semibold tracking-wider text-stone-400 uppercase" data-i18n="tryon-swatches-label">คลิกจิ้มสีเพื่อสวมใส่:</span>
+                        <div id="try-swatches-grid" class="grid grid-cols-4 gap-3">
+                            <!-- Injected dynamically by JS -->
+                        </div>
+                    </div>
+
+                    <!-- ADVANCED NEW FEATURE: CUSTOM COLOR PICKER -->
+                    <div class="mt-8 pt-6 border-t custom-border">
+                        <h4 class="font-semibold text-sm mb-3" data-i18n="tryon-custom-color-title">🎨 โหมดเลือกสีได้ตามใจชอบ (Custom Color Picker)</h4>
+                        <p class="text-xs custom-text-muted mb-4" data-i18n="tryon-custom-color-desc">ผสมเฉดสีใดก็ได้เพื่อวิเคราะห์และทดสอบทาบกับโมเดลจำลองทันที</p>
+                        <div class="flex items-center gap-4 bg-stone-100 dark:bg-stone-800/80 p-3.5 rounded-xl border custom-border">
+                            <input type="color" id="custom-picker" oninput="handleCustomColor(this.value)" class="w-12 h-12 rounded-lg cursor-pointer border-2 border-white dark:border-stone-600 shadow-sm">
+                            <div class="flex-1">
+                                <span class="text-xs font-bold block" id="custom-color-hex">#000000</span>
+                                <span class="text-[11px] text-amber-600 font-medium block" id="custom-color-analysis" data-i18n="tryon-analysis-placeholder">กำลังรอการวิเคราะห์สี...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info Box of Selected Color -->
+                <div class="mt-8 pt-6 border-t custom-border">
+                    <div class="flex items-center gap-4">
+                        <div id="selected-color-indicator" class="w-12 h-12 rounded-xl border custom-border transition-all shadow-inner"></div>
+                        <div>
+                            <h4 id="selected-color-name" class="font-semibold">สีที่เลือกอยู่</h4>
+                            <p id="selected-color-advice" class="text-xs custom-text-muted mt-0.5" data-i18n="tryon-advice-placeholder">จิ้มสีด้านบนเพื่อประเมินความเข้ากันได้ของผิว</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual Dress Display (7 cols) -->
+            <div class="lg:col-span-7 bg-gradient-to-tr from-stone-100 via-stone-50 to-stone-100 dark:from-stone-900/60 dark:via-stone-950/40 dark:to-stone-900/60 rounded-3xl border custom-border p-6 flex flex-col items-center justify-between relative overflow-hidden min-h-[550px]">
+                
+                <!-- Advanced Controller Floating Panel (Responsive Top Row) -->
+                <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 z-10">
+                    <!-- Column 1: Skin Tone -->
+                    <div class="bg-white/95 dark:bg-stone-900/95 backdrop-blur border custom-border p-3 rounded-2xl shadow-sm">
+                        <span class="block text-[10px] font-bold text-stone-500 uppercase tracking-wider mb-2" data-i18n="model-adjust-skin">1. ปรับระดับผิวคนจำลอง</span>
+                        <div class="flex gap-2">
+                            <button onclick="setPreviewSkin('#ffe5d9')" class="w-7 h-7 rounded-full bg-[#ffe5d9] border-2 border-white ring-2 ring-transparent hover:ring-amber-400 focus:outline-none active:scale-95 transition-all" title="ผิวขาวอมชมพู"></button>
+                            <button onclick="setPreviewSkin('#ffd1a9')" class="w-7 h-7 rounded-full bg-[#ffd1a9] border-2 border-white ring-2 ring-transparent hover:ring-amber-400 focus:outline-none active:scale-95 transition-all" title="ผิวขาวเหลือง"></button>
+                            <button onclick="setPreviewSkin('#e8a56c')" class="w-7 h-7 rounded-full bg-[#e8a56c] border-2 border-stone-950 ring-2 ring-amber-400 focus:outline-none active:scale-95 transition-all" id="skin-default-btn" title="ผิวสองสี / แทน"></button>
+                            <button onclick="setPreviewSkin('#a76a3b')" class="w-7 h-7 rounded-full bg-[#a76a3b] border-2 border-white ring-2 ring-transparent hover:ring-amber-400 focus:outline-none active:scale-95 transition-all" title="ผิวคล้ำอมน้ำผึ้ง"></button>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Hair & Clothes & Jewelry Toggles -->
+                    <div class="bg-white/95 dark:bg-stone-900/95 backdrop-blur border custom-border p-3 rounded-2xl shadow-sm space-y-2">
+                        <div>
+                            <span class="block text-[10px] font-bold text-stone-500 uppercase tracking-wider mb-1.5" data-i18n="model-adjust-style">2. เลือกทรงผม & สไตล์ชุด & เครื่องประดับ</span>
+                            <div class="grid grid-cols-3 gap-1">
+                                <!-- Hair Style Dropdown -->
+                                <select id="select-hair" onchange="setHairStyle(this.value)" class="text-[11px] bg-stone-100 dark:bg-stone-800 border custom-border rounded-lg py-1 px-1.5 font-medium focus:outline-none focus:ring-1 focus:ring-amber-400 cursor-pointer">
+                                    <option value="bob" data-i18n="hair-bob">ผมบ๊อบสั้น</option>
+                                    <option value="long" data-i18n="hair-long">ผมยาวสลวย</option>
+                                    <option value="pixie" data-i18n="hair-pixie">ผมซอยสั้น</option>
+                                </select>
+                                
+                                <!-- Clothing Style Dropdown -->
+                                <select id="select-clothing" onchange="setClothingStyle(this.value)" class="text-[11px] bg-stone-100 dark:bg-stone-800 border custom-border rounded-lg py-1 px-1.5 font-medium focus:outline-none focus:ring-1 focus:ring-amber-400 cursor-pointer">
+                                    <option value="tshirt" data-i18n="cloth-tshirt">เสื้อยืดคอกลม</option>
+                                    <option value="vneck" data-i18n="cloth-vneck">เดรสคอวี</option>
+                                    <option value="blazer" data-i18n="cloth-blazer">สูทเบลเซอร์</option>
+                                    <option value="dress" data-i18n="cloth-dress">เดรสราตรี</option>
+                                </select>
+
+                                <!-- Jewelry Toggle Dropdown -->
+                                <select id="select-jewelry" onchange="setJewelryStyle(this.value)" class="text-[11px] bg-stone-100 dark:bg-stone-800 border custom-border rounded-lg py-1 px-1.5 font-medium focus:outline-none focus:ring-1 focus:ring-amber-400 cursor-pointer">
+                                    <option value="none" data-i18n="jewel-none">เครื่องประดับ: ไม่มี</option>
+                                    <option value="gold" data-i18n="jewel-gold">สร้อยทอง ✨</option>
+                                    <option value="silver" data-i18n="jewel-silver">สร้อยเงิน 💎</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Model Layout -->
+                <div class="w-full max-w-[280px] flex flex-col items-center justify-center relative">
+                    <svg class="w-full h-auto max-h-[360px] drop-shadow-2xl" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+                        <!-- DEFS -->
+                        <defs>
+                            <filter id="soft-shadow" x="-10%" y="-10%" width="120%" height="120%">
+                                <feDropShadow dx="0" dy="4" stdDeviation="4" flood-opacity="0.15" />
+                            </filter>
+                        </defs>
+
+                        <!-- Neck Connection -->
+                        <rect x="88" y="85" width="24" height="30" id="model-neck" fill="#e8a56c" class="transition-colors duration-300" />
+                        
+                        <!-- Face Base -->
+                        <path id="model-face" fill="#e8a56c" class="transition-colors duration-300" d="M100,45 C82,45 72,55 72,75 C72,96 84,106 100,106 C116,106 128,96 128,75 C128,55 118,45 100,45 Z" />
+                        
+                        <!-- Minimalist face details -->
+                        <path d="M84,72 Q88,69 91,72" stroke="#2c1d11" stroke-width="1.8" fill="none" opacity="0.6"/>
+                        <path d="M109,72 Q113,69 116,72" stroke="#2c1d11" stroke-width="1.8" fill="none" opacity="0.6"/>
+                        <circle cx="80" cy="81" r="5" fill="#e0115f" opacity="0.15" />
+                        <circle cx="120" cy="81" r="5" fill="#e0115f" opacity="0.15" />
+                        <path d="M96,87 Q100,92 104,87" stroke="#90113f" stroke-width="1.5" fill="none" opacity="0.7"/>
+
+                        <!-- Jewelry Layer -->
+                        <path id="jewelry-gold" d="M 88 100 Q 100 118 112 100" stroke="#f1c40f" stroke-width="2.5" fill="none" class="hidden transition-all duration-300" />
+                        <path id="jewelry-silver" d="M 88 100 Q 100 118 112 100" stroke="#bdc3c7" stroke-width="2.5" fill="none" class="hidden transition-all duration-300" />
+
+                        <!-- Clothing Styles Layer -->
+                        <!-- tshirt -->
+                        <g id="clothing-tshirt" class="transition-all duration-300">
+                            <path d="M100,105 C84,105 76,115 55,115 C35,115 22,125 15,145 C13,152 25,160 28,152 C32,142 42,130 52,130 L52,220 L148,220 L148,130 C158,130 168,142 172,152 C175,160 187,152 185,145 C178,125 165,115 145,115 C124,115 116,105 100,105 Z" class="clothing-color-fill transition-colors duration-500" fill="#9E471C" />
+                            <path d="M100,105 C110,105 114,115 100,122 C86,115 90,105 100,105 Z" fill="#000000" opacity="0.12" />
+                            <path d="M52,145 L52,220" stroke="#000000" stroke-width="1.5" opacity="0.08" fill="none" />
+                            <path d="M148,145 L148,220" stroke="#000000" stroke-width="1.5" opacity="0.08" fill="none" />
+                        </g>
+                        <!-- vneck -->
+                        <g id="clothing-vneck" class="hidden transition-all duration-300">
+                            <path d="M100,122 C80,108 72,112 55,112 C35,112 22,122 15,140 C12,147 24,155 27,147 C30,137 40,125 50,125 L50,220 L150,220 L150,125 C160,125 170,137 173,147 C176,155 188,147 185,140 C178,122 165,112 145,112 C128,112 120,108 100,122 Z" class="clothing-color-fill transition-colors duration-500" fill="#9E471C" />
+                            <path d="M100,122 Q100,160 85,185" stroke="#000000" stroke-width="1.2" opacity="0.12" fill="none" />
+                            <path d="M100,122 Q100,160 115,185" stroke="#000000" stroke-width="1.2" opacity="0.12" fill="none" />
+                        </g>
+                        <!-- blazer -->
+                        <g id="clothing-blazer" class="hidden transition-all duration-300">
+                            <path d="M100,105 C88,105 82,112 75,120 L75,220 L125,220 L125,120 C118,112 112,105 100,105 Z" class="clothing-color-fill transition-colors duration-500" fill="#9E471C" />
+                            <path d="M100,105 L100,132" stroke="#000000" stroke-width="1" opacity="0.1" />
+                            <path d="M75,120 L55,115 C35,115 22,125 15,145 C13,152 25,160 28,152 C31,142 40,130 50,130 L50,220 L75,220 Z" fill="#2d3748" />
+                            <path d="M125,120 L145,115 C165,115 178,125 185,145 C187,152 175,160 172,152 C169,142 160,130 150,130 L150,220 L125,220 Z" fill="#2d3748" />
+                            <path d="M75,120 L100,170 L100,220 L75,220 Z" fill="#4a5568" />
+                            <path d="M125,120 L100,170 L100,220 L125,220 Z" fill="#1a202c" />
+                        </g>
+                        <!-- dress -->
+                        <g id="clothing-dress" class="hidden transition-all duration-300">
+                            <path d="M100,132 Q85,118 70,124 Q60,126 52,132 L52,220 L148,220 L148,132 Q140,126 130,124 Q115,118 100,132 Z" class="clothing-color-fill transition-colors duration-500" fill="#9E471C" />
+                            <path d="M52,132 C42,132 30,137 22,145 C18,150 25,157 30,151 C38,142 46,139 52,139 Z" class="clothing-color-fill transition-colors duration-500" opacity="0.85" fill="#9E471C" />
+                            <path d="M148,132 C158,132 170,137 178,145 C182,150 175,157 170,151 C162,142 154,139 148,139 Z" class="clothing-color-fill transition-colors duration-500" opacity="0.85" fill="#9E471C" />
+                            <path d="M100,132 Q95,180 65,220" stroke="#000000" stroke-width="1" opacity="0.1" fill="none" />
+                            <path d="M100,132 Q105,180 135,220" stroke="#000000" stroke-width="1" opacity="0.1" fill="none" />
+                        </g>
+
+                        <!-- Hair Styles Layer -->
+                        <path id="hair-bob" d="M100,32 C65,32 58,45 58,82 C58,85 64,88 68,82 C72,76 74,68 76,64 C80,50 120,50 124,64 C126,68 128,76 132,82 C136,88 142,85 142,82 C142,45 135,32 100,32 Z" fill="#2c1d11" class="transition-all duration-300" />
+                        <path id="hair-long" d="M100,32 C65,32 56,45 56,150 C62,152 68,145 68,120 C68,100 72,80 74,64 C80,50 120,50 126,64 C128,80 132,100 132,120 C132,145 138,152 144,150 C144,45 135,32 100,32 Z" fill="#130d08" class="hidden transition-all duration-300" />
+                        <path id="hair-pixie" d="M100,34 C75,34 70,42 70,62 C74,58 78,54 84,56 C90,58 95,52 100,55 C105,52 110,58 116,56 C122,54 126,58 130,62 C130,42 125,34 100,34 Z" fill="#4d321f" class="hidden transition-all duration-300" />
+                    </svg>
+                </div>
+
+                <!-- Suitability Evaluation Badge -->
+                <div class="mt-4 text-center">
+                    <span id="suitability-badge" class="inline-block text-xs font-semibold px-4 py-1.5 rounded-full bg-amber-100 text-amber-800">
+                        วิเคราะห์: ดูเรียบหรูและอบอุ่นมาก
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLOTHING STYLE GUIDE -->
+    <section id="style-guide" class="py-20 px-4 bg-stone-900 text-stone-100 scroll-mt-16 rounded-3xl max-w-6xl mx-auto my-12 shadow-2xl">
+        <div class="px-4">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="inline-block px-4 py-1.5 mb-3 text-xs font-semibold tracking-widest text-amber-400 uppercase bg-stone-800 rounded-full" data-i18n="style-badge">
+                    Style Matrix Guide
+                </span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4" data-i18n="style-title">รูปแบบการเลือกเสื้อผ้าให้เข้ากับตัวเอง</h2>
+                <p class="text-stone-400" data-i18n="style-desc">สวมใส่เสื้อผ้าได้เหมาะสมยิ่งขึ้นเมื่อเข้าใจ "สัดส่วนรูปร่าง", "ความคอนทราสต์ของใบหน้า" และ "จิตวิทยาการจับคู่สีตามกาลเทศะ"</p>
+            </div>
+
+            <!-- Custom Interactive Style Tabs -->
+            <div class="flex flex-wrap justify-center gap-2 mb-12 bg-stone-800/80 p-2 rounded-2xl max-w-lg mx-auto border border-stone-700/50">
+                <button onclick="switchStyleTab('shape')" id="btn-tab-shape" class="flex-1 py-3 px-4 text-xs md:text-sm font-semibold rounded-xl bg-amber-500 text-stone-950 shadow-md transition-all" data-i18n="style-tab-1">
+                    1. เลือกตามรูปร่าง
+                </button>
+                <button onclick="switchStyleTab('contrast')" id="btn-tab-contrast" class="flex-1 py-3 px-4 text-xs md:text-sm font-semibold rounded-xl text-stone-400 hover:text-white transition-all" data-i18n="style-tab-2">
+                    2. เลือกระดับความเข้มข้น
+                </button>
+                <button onclick="switchStyleTab('occasion')" id="btn-tab-occasion" class="flex-1 py-3 px-4 text-xs md:text-sm font-semibold rounded-xl text-stone-400 hover:text-white transition-all" data-i18n="style-tab-3">
+                    3. เลือกตามกาลเทศะ
+                </button>
+            </div>
+
+            <!-- TAB 1 CONTENT: BODY SHAPE (ACTIVE BY DEFAULT) -->
+            <div id="content-style-shape" class="space-y-8">
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                    <!-- Tab Buttons for Each Body Shape -->
+                    <button onclick="selectBodyShape('hourglass')" id="shape-btn-hourglass" class="p-4 rounded-2xl border-2 border-amber-500 bg-stone-800 text-left transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Hourglass</span>
+                            <span class="text-xl">⌛</span>
+                        </div>
+                        <h4 class="font-semibold text-white" data-i18n="shape-hg-title">ทรงนาฬิกาทราย</h4>
+                    </button>
+
+                    <button onclick="selectBodyShape('pear')" id="shape-btn-pear" class="p-4 rounded-2xl border border-stone-800 bg-stone-800/50 text-left transition-all hover:border-stone-700">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-stone-400">Pear</span>
+                            <span class="text-xl">🍐</span>
+                        </div>
+                        <h4 class="font-semibold text-stone-300" data-i18n="shape-pear-title">ทรงลูกแพร์</h4>
+                    </button>
+
+                    <button onclick="selectBodyShape('apple')" id="shape-btn-apple" class="p-4 rounded-2xl border border-stone-800 bg-stone-800/50 text-left transition-all hover:border-stone-700">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-stone-400">Apple</span>
+                            <span class="text-xl">🍎</span>
+                        </div>
+                        <h4 class="font-semibold text-stone-300" data-i18n="shape-apple-title">ทรงกลมแอปเปิ้ล</h4>
+                    </button>
+
+                    <button onclick="selectBodyShape('rectangle')" id="shape-btn-rectangle" class="p-4 rounded-2xl border border-stone-800 bg-stone-800/50 text-left transition-all hover:border-stone-700">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-stone-400">Rectangle</span>
+                            <span class="text-xl">🧱</span>
+                        </div>
+                        <h4 class="font-semibold text-stone-300" data-i18n="shape-rect-title">ทรงสี่เหลี่ยมผืนผ้า</h4>
+                    </button>
+
+                    <button onclick="selectBodyShape('inverted')" id="shape-btn-inverted" class="col-span-2 md:col-span-1 p-4 rounded-2xl border border-stone-800 bg-stone-800/50 text-left transition-all hover:border-stone-700">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-stone-400">Inverted</span>
+                            <span class="text-xl">🔻</span>
+                        </div>
+                        <h4 class="font-semibold text-stone-300" data-i18n="shape-inv-title">ทรงสามเหลี่ยมคว่ำ</h4>
+                    </button>
+                </div>
+
+                <!-- Detailed Body Shape Card Display -->
+                <div class="bg-stone-800 border border-stone-700 p-6 md:p-8 rounded-3xl">
+                    <div class="grid md:grid-cols-12 gap-8 items-center">
+                        <div class="md:col-span-4 flex justify-center">
+                            <div class="w-48 h-64 bg-stone-900 rounded-2xl border border-stone-700 flex flex-col justify-between p-6 relative overflow-hidden">
+                                <div class="absolute inset-0 opacity-10 bg-gradient-to-br from-amber-500 to-indigo-600"></div>
+                                <div class="text-center relative z-10">
+                                    <span id="shape-icon-large" class="text-6xl block mb-2">⌛</span>
+                                    <h5 id="shape-title-large" class="text-lg font-bold text-white">Hourglass Shape</h5>
+                                </div>
+                                <div id="shape-mini-graph" class="h-24 w-full flex justify-center items-center relative z-10">
+                                    <svg class="h-full w-20" viewBox="0 0 100 100">
+                                        <path id="shape-svg-path" d="M 30 10 Q 50 50 30 90 L 70 90 Q 50 50 70 10 Z" fill="none" stroke="#F59E0B" stroke-width="3" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-8 space-y-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                                    <span>🔍</span> <span data-i18n="shape-card-title">นิยามของรูปร่างนี้:</span>
+                                </h3>
+                                <p id="shape-def" class="text-stone-300 text-sm mt-1.5 leading-relaxed"></p>
+                            </div>
+
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-stone-900/40 p-4 rounded-xl border border-emerald-500/30">
+                                    <h4 class="text-emerald-400 font-semibold text-sm flex items-center gap-2 mb-2">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                        <span data-i18n="shape-dos-label">เสื้อผ้าที่สวมใส่แล้วสวยที่สุด:</span>
+                                    </h4>
+                                    <ul id="shape-dos" class="text-xs text-stone-300 space-y-1.5 list-disc list-inside"></ul>
+                                </div>
+
+                                <div class="bg-stone-900/40 p-4 rounded-xl border border-rose-500/30">
+                                    <h4 class="text-rose-400 font-semibold text-sm flex items-center gap-2 mb-2">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                        <span data-i18n="shape-donts-label">สไตล์ที่ควรหลีกเลี่ยง:</span>
+                                    </h4>
+                                    <ul id="shape-donts" class="text-xs text-stone-300 space-y-1.5 list-disc list-inside"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2 CONTENT: CONTRAST LEVEL (HIDDEN INITIALLY) -->
+            <div id="content-style-contrast" class="hidden space-y-8">
+                <div class="bg-stone-800 border border-stone-700 p-6 md:p-8 rounded-3xl">
+                    <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                        <span>🌓</span> <span data-i18n="contrast-title">ระดับความต่างของร่างกาย (Contrast Level) คืออะไร?</span>
+                    </h3>
+                    <p class="text-stone-300 text-sm leading-relaxed mb-6" data-i18n="contrast-desc">
+                        นอกจาก Undertone แล้ว "ความต่างระหว่างสีผิว สีผม และสีดวงตา" ก็เป็นสิ่งสำคัญที่กำหนดว่าเราแต่งตัวสีสันตัดกันระดับไหนถึงจะไม่ถูกเสื้อผ้ากลืน
+                    </p>
+
+                    <div class="grid lg:grid-cols-3 gap-6">
+                        <!-- High Contrast -->
+                        <div class="bg-stone-900/60 p-6 rounded-2xl border border-stone-700">
+                            <span class="inline-block px-3 py-1 text-[10px] font-bold text-rose-400 bg-rose-500/10 rounded-full mb-3 uppercase tracking-wider" data-i18n="contrast-high-badge">High Contrast</span>
+                            <h4 class="text-lg font-semibold text-white mb-2" data-i18n="contrast-high-title">ความต่างระดับสูง</h4>
+                            <p class="text-xs text-stone-400 leading-relaxed mb-4" data-i18n="contrast-high-desc">
+                                มีความแตกต่างระหว่างใบหน้าชัดเจน เช่น ผิวขาวจัดกับผมดำสนิท หรือ ผิวดำเข้มกับดวงตาสีขาวสว่างแจ่มชัด
+                            </p>
+                            <div class="bg-stone-800 p-3 rounded-xl border border-stone-700/50 space-y-2">
+                                <span class="text-xs font-semibold text-amber-400 block" data-i18n="contrast-tip-label">💡 แนะนำการสวมใส่:</span>
+                                <p class="text-[11px] text-stone-300 leading-relaxed" data-i18n="contrast-high-tip">
+                                    แต่งตัวสไตล์คู่สีตรงข้ามได้ดีมาก เช่น เสื้อดำกระโปรงขาว, คู่สีน้ำเงินสด-เหลืองทอง
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Medium Contrast -->
+                        <div class="bg-stone-900/60 p-6 rounded-2xl border border-stone-700">
+                            <span class="inline-block px-3 py-1 text-[10px] font-bold text-amber-400 bg-amber-500/10 rounded-full mb-3 uppercase tracking-wider" data-i18n="contrast-med-badge">Medium Contrast</span>
+                            <h4 class="text-lg font-semibold text-white mb-2" data-i18n="contrast-med-title">ความต่างระดับกลาง</h4>
+                            <p class="text-xs text-stone-400 leading-relaxed mb-4" data-i18n="contrast-med-desc">
+                                มีความต่างปานกลาง เช่น ผิวสีน้ำผึ้งคู่กับผมน้ำตาลเข้ม หรือ ผิวขาวอมเหลืองกับผมสีน้ำตาลมะฮอกกานี
+                            </p>
+                            <div class="bg-stone-800 p-3 rounded-xl border border-stone-700/50 space-y-2">
+                                <span class="text-xs font-semibold text-amber-400 block" data-i18n="contrast-tip-label">💡 แนะนำการสวมใส่:</span>
+                                <p class="text-[11px] text-stone-300 leading-relaxed" data-i18n="contrast-med-tip">
+                                    จับคู่สีที่มีความเข้ม-อ่อนต่างกันปานกลาง เลี่ยงการจับคู่สีสว่างจ้าจัดๆ ปนดำสนิท
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Low Contrast -->
+                        <div class="bg-stone-900/60 p-6 rounded-2xl border border-stone-700">
+                            <span class="inline-block px-3 py-1 text-[10px] font-bold text-indigo-400 bg-indigo-500/10 rounded-full mb-3 uppercase tracking-wider" data-i18n="contrast-low-badge">Low Contrast</span>
+                            <h4 class="text-lg font-semibold text-white mb-2" data-i18n="contrast-low-title">ความต่างระดับน้อย</h4>
+                            <p class="text-xs text-stone-400 leading-relaxed mb-4" data-i18n="contrast-low-desc">
+                                ทุกส่วนกลมกลืนไปในโทนเดียวกัน เช่น ผิวสองสีกับผมสีน้ำตาลอ่อน หรือ ผิวขาวกับผมสีบลอนด์สว่าง
+                            </p>
+                            <div class="bg-stone-800 p-3 rounded-xl border border-stone-700/50 space-y-2">
+                                <span class="text-xs font-semibold text-amber-400 block" data-i18n="contrast-tip-label">💡 แนะนำการสวมใส่:</span>
+                                <p class="text-[11px] text-stone-300 leading-relaxed" data-i18n="contrast-low-tip">
+                                    แต่งตัวสไตล์ Monochrome คุมโทน หรือ Muted จะดูเรียบหรู เลี่ยงการจับคู่สีตัดกันรุนแรง
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3 CONTENT: OCCASION-BASED (HIDDEN INITIALLY) -->
+            <div id="content-style-occasion" class="hidden space-y-8">
+                <div class="bg-stone-800 border border-stone-700 p-6 md:p-8 rounded-3xl">
+                    <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                        <span>👔</span> <span data-i18n="occasion-title">เลือกคู่สีเสื้อผ้าตามประเภทกิจกรรม & จิตวิทยาของสี</span>
+                    </h3>
+
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <!-- Job Interview -->
+                        <div class="bg-stone-900/50 rounded-2xl border border-stone-700 overflow-hidden">
+                            <div class="p-4 bg-indigo-900/40 border-b border-stone-700">
+                                <span class="text-xs font-semibold text-indigo-300 uppercase tracking-widest block" data-i18n="occ-1-badge">Job Interview</span>
+                                <h4 class="text-base font-bold text-white mt-1" data-i18n="occ-1-title">สมัครงาน & นำเสนองานพิธีการ</h4>
+                            </div>
+                            <div class="p-5 space-y-4">
+                                <p class="text-xs text-stone-300 leading-relaxed" data-i18n="occ-1-desc">
+                                    เน้นสร้างความประทับใจด้วยภาพลักษณ์ที่ น่าเชื่อถือ มีระเบียบ เป็นมืออาชีพ และแฝงความจริงใจ
+                                </p>
+                                <div class="flex gap-2">
+                                    <div class="w-6 h-6 rounded-full bg-[#1F305E] border border-stone-700" title="Classic Navy"></div>
+                                    <div class="w-6 h-6 rounded-full bg-[#778899] border border-stone-700" title="Slate Grey"></div>
+                                    <div class="w-6 h-6 rounded-full bg-[#FFFFFF] border border-stone-700" title="Stark White"></div>
+                                </div>
+                                <div class="text-[11px] text-stone-400">
+                                    <strong class="text-amber-400" data-i18n="occ-psy-label">💡 จิตวิทยาคู่สี:</strong> <span data-i18n="occ-1-psy">สีกรมท่าสะท้อนความน่าเชื่อถือและความฉลาด ผสมกับสีเทาที่สะท้อนความเป็นทางการ</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- First Date -->
+                        <div class="bg-stone-900/50 rounded-2xl border border-stone-700 overflow-hidden">
+                            <div class="p-4 bg-rose-900/40 border-b border-stone-700">
+                                <span class="text-xs font-semibold text-rose-300 uppercase tracking-widest block" data-i18n="occ-2-badge">First Date</span>
+                                <h4 class="text-base font-bold text-white mt-1" data-i18n="occ-2-title">ออกเดทแรกสุดประทับใจ</h4>
+                            </div>
+                            <div class="p-5 space-y-4">
+                                <p class="text-xs text-stone-300 leading-relaxed" data-i18n="occ-2-desc">
+                                    สร้างเสน่ห์ที่น่าดึงดูด เข้าถึงได้ง่าย อบอุ่น อ่อนโยน มีความละมุนละไมและโรแมนติกเป็นกันเอง
+                                </p>
+                                <div class="flex gap-2">
+                                    <div class="w-6 h-6 rounded-full bg-[#FFD1DC] border border-stone-700" title="Dusty Pink"></div>
+                                    <div class="w-6 h-6 rounded-full bg-[#FFFDD0] border border-stone-700" title="Cream Ivory"></div>
+                                    <div class="w-6 h-6 rounded-full bg-[#7BC8A4] border border-stone-700" title="Sage Green"></div>
+                                </div>
+                                <div class="text-[11px] text-stone-400">
+                                    <strong class="text-amber-400" data-i18n="occ-psy-label">💡 จิตวิทยาคู่สี:</strong> <span data-i18n="occ-2-psy">สีชมพูหรืองาช้างส่งผ่านความประทับใจที่นุ่มนวล เป็นมิตร สบายตา ชวนให้เปิดอกพูดคุย</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Special Party -->
+                        <div class="bg-stone-900/50 rounded-2xl border border-stone-700 overflow-hidden">
+                            <div class="p-4 bg-amber-900/40 border-b border-stone-700">
+                                <span class="text-xs font-semibold text-amber-300 uppercase tracking-widest block" data-i18n="occ-3-badge">Special Party</span>
+                                <h4 class="text-base font-bold text-white mt-1" data-i18n="occ-3-title">งานสังสรรค์ & ปาร์ตี้สปอตไลท์</h4>
+                            </div>
+                            <div class="p-5 space-y-4">
+                                <p class="text-xs text-stone-300 leading-relaxed" data-i18n="occ-3-desc">
+                                    ต้องการความ เฉิดฉาย มั่นใจ สนุกสนาน ดึงดูดคู่สายตาและเป็นจุดเด่นท่ามกลางผู้คนในงานเลี้ยง
+                                </p>
+                                <div class="flex gap-2">
+                                    <div class="w-6 h-6 rounded-full bg-[#E0115F] border border-stone-700" title="Ruby Red"></div>
+                                    <div class="w-6 h-6 rounded-full bg-[#D4AF37] border border-stone-700" title="Metallic Gold"></div>
+                                    <div class="w-6 h-6 rounded-full bg-[#1A1A1A] border border-stone-700" title="Chic Black"></div>
+                                </div>
+                                <div class="text-[11px] text-stone-400">
+                                    <strong class="text-amber-400" data-i18n="occ-psy-label">💡 จิตวิทยาคู่สี:</strong> <span data-i18n="occ-3-psy">สีแดงกระตุ้นความตื่นเต้นและมีชีวิตชีวา ตัดกับความระยิบระยับสีทองหรูหรา</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PALETTES & FASHION STYLE TIPS -->
+    <section id="palettes" class="py-20 px-4 custom-bg-light border-t custom-border">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-bold text-indigo-600 tracking-widest uppercase" data-i18n="palettes-badge">The Color Schemes</span>
+                <h2 class="text-3xl font-bold mt-2 mb-4" data-i18n="palettes-title">พาเลตต์สีแนะนำ & เทคนิคการแต่งกาย</h2>
+                <p class="custom-text-muted" data-i18n="palettes-desc">เจาะลึกรายละเอียดการมิกซ์แอนด์แมทช์สำหรับอันเดอร์โทนแต่ละประเภท เพื่อให้ทุกคนเกิดผลลัพธ์การแต่งตัวที่ปังที่สุด</p>
+            </div>
+
+            <!-- Cards of 3 Undertones -->
+            <div class="grid lg:grid-cols-3 gap-8 items-stretch" id="palette-cards-container">
+                <!-- Will be dynamically updated on lang change -->
+            </div>
+        </div>
+    </section>
+
+    <!-- BEAUTY & FASHION FAQS -->
+    <section class="py-20 px-4 bg-stone-100/50 dark:bg-stone-900/20 border-t custom-border">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-2xl font-bold text-center mb-12" data-i18n="faq-title">เกร็ดความรู้ & คำถามพบบ่อย</h2>
+            
+            <div class="space-y-6">
+                <div class="custom-card p-6 rounded-2xl border shadow-sm">
+                    <h3 class="font-semibold mb-2" data-i18n="faq-1-q">Q: หากใส่สีที่อยู่นอกพาเลตต์ที่เราไม่เหมาะสมจะเกิดอะไรขึ้น?</h3>
+                    <p class="custom-text-muted text-sm leading-relaxed" data-i18n="faq-1-a">
+                        ไม่ใช่ว่าเราจะใส่สีนอกเหนือจากอันเดอร์โทนตัวเองไม่ได้เลยครับ เพียงแต่สีที่ตรงพาเลตต์จะช่วยส่งเสริมเราแบบธรรมชาติอย่างง่ายที่สุด หากต้องการสวมใส่สีนอกเหนือพาเลตต์ แนะนำให้นำสีนั้นไปอยู่ในท่อนล่างแทน และใช้สีที่ใช่เป็นเสื้อตัวบนหรือผ้าพันคอเพื่อรักษาความผ่องของใบหน้าไว้
+                    </p>
+                </div>
+
+                <div class="custom-card p-6 rounded-2xl border shadow-sm">
+                    <h3 class="font-semibold mb-2" data-i18n="faq-2-q">Q: แสงไฟในห้องมีผลต่อการวิเคราะห์ผิวหรือไม่?</h3>
+                    <p class="custom-text-muted text-sm leading-relaxed" data-i18n="faq-2-a">
+                        มีผลอย่างมากครับ! การวิเคราะห์ด้วยตัวเองควรสังเกตด้วยแสงแดดธรรมชาติในเวลากลางวัน (เช่น ริมหน้าต่างหรือระเบียง) เพราะแสงไฟส้ม (Warm Light) หรือฟลูออเรสเซนต์ในห้องจะทำให้สีของผิวและเส้นเลือดเกิดความคลาดเคลื่อนได้ง่าย
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-stone-900 text-white py-12 px-4 border-t border-stone-800">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-full bg-amber-500 flex items-center justify-center font-bold text-sm text-stone-900">M</span>
+                <span class="font-semibold text-lg text-white">Match Your Shade</span>
+            </div>
+
+            <!-- Developer Profile with Google Drive Image -->
+            <div class="flex items-center gap-3 bg-stone-850 p-2.5 px-4 rounded-2xl border border-stone-800 shadow-inner">
+                <img src="https://lh3.googleusercontent.com/d/1lWYbt9iLiM0XZWAmPmtbhOq7UGvnFsf3" 
+                     alt="Injai Profile" 
+                     class="w-12 h-12 rounded-full object-cover border-2 border-amber-500 shadow-md transition-transform hover:scale-110 duration-200"
+                     onerror="this.onerror=null; this.src='https://placehold.co/100x100/f59e0b/ffffff?text=Injai';">
+                <div class="text-left">
+                    <span class="text-[10px] text-amber-400 block uppercase tracking-wider font-bold" data-i18n="footer-dev-by">ผู้พัฒนาเว็บไซต์</span>
+                    <span class="text-sm font-semibold text-white">อินใจ (Injai)</span>
+                </div>
+            </div>
+
+            <p class="text-stone-400 text-xs max-w-xs md:text-right" data-i18n="footer-copyright">
+                © 2026 Match Your Shade. รังสรรค์ด้วยความรู้เรื่องทฤษฎีสีและศิลปะแฟชั่นเพื่อประโยชน์และการเสริมความมั่นใจ
+            </p>
+        </div>
+    </footer>
+
+    <!-- JS LOGIC CODE -->
+    <script>
+        // MOBILE MENU TOGGLER
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+        document.getElementById('menu-btn').addEventListener('click', toggleMenu);
+
+        // --- MULTI-LANGUAGE ENGINE ---
+        let currentLang = 'th';
+
+        const translations = {
+            th: {
+                "logo-text": "Match Your Shade",
+                "nav-about": "Undertone คืออะไร?",
+                "nav-quiz": "วิเคราะห์สีผิว",
+                "nav-tryon": "จำลองสีเสื้อผ้า",
+                "nav-style": "รูปแบบเสื้อผ้าที่ใช่ ✨",
+                "nav-palettes": "พาเลตต์สีแนะนำ",
+                "hero-badge": "Personal Color & Style Guide",
+                "hero-title-1": "ปลดล็อคความมั่นใจ",
+                "hero-title-2": "ค้นหาสไตล์และสีที่ใช่",
+                "hero-title-3": "ในแบบคุณ",
+                "hero-desc": "เพราะความมั่นใจไม่ได้มาจากแค่สีเสื้อ แต่มาจากโครงสร้างรูปร่างและโอกาสที่เหมาะสม มาร่วมค้นพบเอกลักษณ์ในการแต่งตัวของคุณให้สมบูรณ์แบบที่สุดกันครับ!",
+                "hero-cta-quiz": "วิเคราะห์ Undertone ผิว",
+                "hero-cta-style": "ดูรูปแบบเสื้อผ้าตามรูปร่าง",
+                "about-title": "ไขข้อข้องใจ: Undertone คืออะไร?",
+                "about-subtitle": "ความลับของเสน่ห์ผิวไม่ได้ขึ้นอยู่กับความขาวหรือความคล้ำ แต่อยู่ที่ \"โทนสีผิวที่แท้จริง\" ใต้ผิวหนังของคุณ",
+                "about-card1-title": "Skin Tone vs Undertone",
+                "about-card1-desc": "Skin Tone คือสีผิวชั้นนอกที่เปลี่ยนได้ (ขาวขึ้น คล้ำแดดลง) แต่ Undertone คือโทนสีจริงใต้ชั้นผิวหนังที่จะไม่มีวันเปลี่ยนแปลงไปตลอดชีวิตของคุณ",
+                "about-card2-title": "แต่งตัวให้ดูออร่าพุ่ง",
+                "about-card2-desc": "เมื่อใส่เสื้อผ้าที่มีอันเดอร์โทนตรงกับสีผิวจริง จะช่วยพรางความโทรม ขับสีผิวให้ดูสว่าง ดูมีเลือดฝาด และแลดูอ่อนเยาว์อย่างเป็นธรรมชาติ",
+                "about-sub-title": "3 กลุ่มประเภท Undertone หลัก",
+                "about-warm-name": "Warm Undertone (โทนอุ่น)",
+                "about-warm-desc": "ผิวอมเหลือง อมน้ำผึ้ง หรือสีทอง เส้นเลือดที่ข้อมือมักจะมองเห็นเป็นสีเขียว เครื่องประดับทองจะช่วยขับผิวให้ดูเด่นที่สุด",
+                "about-cool-name": "Cool Undertone (โทนเย็น)",
+                "about-cool-desc": "ผิวอมชมพู หรืออมน้ำเงินเล็กน้อย เส้นเลือดที่ข้อมือจะเห็นเป็นสีม่วงหรือน้ำเงิน เครื่องประดับเงินจะดูสวยงามเด่นชัด",
+                "about-neutral-name": "Neutral Undertone (โทนกลาง)",
+                "about-neutral-desc": "ผิวผสมทั้งชมพูและเหลืองอย่างลงตัว เส้นเลือดมีทั้งสีเขียวและสีม่วงปนกัน ใส่ได้ดีกับทั้งทองและเงิน",
+                "quiz-title": "แบบทดสอบวิเคราะห์ Undertone",
+                "quiz-sub": "ใช้เวลาเพียง 1 นาทีเพื่อค้นหาสีที่เหมาะสมที่สุดของคุณ",
+                "quiz-res-badge": "ผลการวิเคราะห์ผิวของคุณคือ",
+                "quiz-btn-restart": "ทำแบบทดสอบอีกครั้ง",
+                "quiz-btn-go": "ไปดูพาเลตต์ของคุณกันเลย",
+                "tryon-title": "ห้องลองสีเสื้อจำลอง (Interactive Dressing Room)",
+                "tryon-subtitle": "กดเลือกกลุ่มอันเดอร์โทน หรือปรับจานสีอิสระ เพื่อสะท้อนความสว่างของเสื้อกับผิวหน้าและชุดสไตล์ต่างๆ ทันที!",
+                "tryon-select-title": "เลือกโทนสีจำลอง",
+                "tryon-swatches-label": "คลิกจิ้มสีเพื่อสวมใส่:",
+                "tryon-custom-color-title": "🎨 โหมดเลือกสีได้ตามใจชอบ (Custom Color Picker)",
+                "tryon-custom-color-desc": "ผสมเฉดสีใดก็ได้เพื่อวิเคราะห์และทดสอบทาบกับโมเดลจำลองทันที",
+                "tryon-analysis-placeholder": "กำลังรอการวิเคราะห์สี...",
+                "tryon-advice-placeholder": "จิ้มสีด้านบนเพื่อประเมินความเข้ากันได้ของผิว",
+                "model-adjust-skin": "1. ปรับระดับผิวคนจำลอง",
+                "model-adjust-style": "2. เลือกทรงผม & สไตล์ชุด & เครื่องประดับ",
+                "hair-bob": "ผมบ๊อบสั้น",
+                "hair-long": "ผมยาวสลวย",
+                "hair-pixie": "ผมซอยสั้น",
+                "cloth-tshirt": "เสื้อยืดคอกลม",
+                "cloth-vneck": "เดรสคอวี",
+                "cloth-blazer": "สูทเบลเซอร์",
+                "cloth-dress": "เดรสราตรี",
+                "jewel-none": "เครื่องประดับ: ไม่มี",
+                "jewel-gold": "สร้อยทอง ✨",
+                "jewel-silver": "สร้อยเงิน 💎",
+                "style-badge": "Style Matrix Guide",
+                "style-title": "รูปแบบการเลือกเสื้อผ้าให้เข้ากับตัวเอง",
+                "style-desc": "สวมใส่เสื้อผ้าได้เหมาะสมยิ่งขึ้นเมื่อเข้าใจ \"สัดส่วนรูปร่าง\", \"ความคอนทราสต์ของใบหน้า\" และ \"จิตวิทยาการจับคู่สีตามกาลเทศะ\"",
+                "style-tab-1": "1. เลือกตามรูปร่าง",
+                "style-tab-2": "2. เลือกระดับความเข้มข้น",
+                "style-tab-3": "3. เลือกตามกาลเทศะ",
+                "shape-hg-title": "ทรงนาฬิกาทราย",
+                "shape-pear-title": "ทรงลูกแพร์",
+                "shape-apple-title": "ทรงกลมแอปเปิ้ล",
+                "shape-rect-title": "ทรงสี่เหลี่ยมผืนผ้า",
+                "shape-inv-title": "ทรงสามเหลี่ยมคว่ำ",
+                "shape-card-title": "นิยามของรูปร่างนี้:",
+                "shape-dos-label": "เสื้อผ้าที่สวมใส่แล้วสวยที่สุด:",
+                "shape-donts-label": "สไตล์ที่ควรหลีกเลี่ยง:",
+                "contrast-title": "ระดับความต่างของร่างกาย (Contrast Level) คืออะไร?",
+                "contrast-desc": "นอกจาก Undertone แล้ว \"ความต่างระหว่างสีผิว สีผม และสีดวงตา\" ก็เป็นสิ่งสำคัญที่กำหนดว่าเราแต่งตัวสีสันตัดกันระดับไหนถึงจะไม่ถูกเสื้อผ้ากลืน",
+                "contrast-high-badge": "High Contrast",
+                "contrast-high-title": "ความต่างระดับสูง",
+                "contrast-high-desc": "มีความแตกต่างระหว่างใบหน้าชัดเจน เช่น ผิวขาวจัดกับผมดำสนิท หรือ ผิวดำเข้มกับดวงตาสีขาวสว่างแจ่มชัด",
+                "contrast-tip-label": "💡 แนะนำการสวมใส่:",
+                "contrast-high-tip": "แต่งตัวสไตล์คู่สีตรงข้ามได้ดีมาก เช่น เสื้อดำกระโปรงขาว, คู่สีน้ำเงินสด-เหลืองทอง",
+                "contrast-med-badge": "Medium Contrast",
+                "contrast-med-title": "ความต่างระดับกลาง",
+                "contrast-med-desc": "มีความต่างปานกลาง เช่น ผิวสีน้ำผึ้งคู่กับผมน้ำตาลเข้ม หรือ ผิวขาวอมเหลืองกับผมสีน้ำตาลมะฮอกกานี",
+                "contrast-med-tip": "จับคู่สีที่มีความเข้ม-อ่อนต่างกันปานกลาง เลี่ยงการจับคู่สีสว่างจ้าจัดๆ ปนดำสนิท",
+                "contrast-low-badge": "Low Contrast",
+                "contrast-low-title": "ความต่างระดับน้อย",
+                "contrast-low-desc": "ทุกส่วนกลมกลืนไปในโทนเดียวกัน เช่น ผิวสองสีกับผมสีน้ำตาลอ่อน หรือ ผิวขาวกับผมสีบลอนด์สว่าง",
+                "contrast-low-tip": "แต่งตัวสไตล์ Monochrome คุมโทน หรือ Muted จะดูเรียบหรู เลี่ยงการจับคู่สีตัดกันรุนแรง",
+                "occasion-title": "เลือกคู่สีเสื้อผ้าตามประเภทกิจกรรม & จิตวิทยาของสี",
+                "occ-1-badge": "Job Interview",
+                "occ-1-title": "สมัครงาน & นำเสนองานพิธีการ",
+                "occ-1-desc": "เน้นสร้างความประทับใจด้วยภาพลักษณ์ที่ น่าเชื่อถือ มีระเบียบ เป็นมืออาชีพ และแฝงความจริงใจ",
+                "occ-psy-label": "💡 จิตวิทยาคู่สี:",
+                "occ-1-psy": "สีกรมท่าสะท้อนความน่าเชื่อถือและความฉลาด ผสมกับสีเทาที่สะท้อนความเป็นทางการ",
+                "occ-2-badge": "First Date",
+                "occ-2-title": "ออกเดทแรกสุดประทับใจ",
+                "occ-2-desc": "สร้างเสน่ห์ที่น่าดึงดูด เข้าถึงได้ง่าย อบอุ่น อ่อนโยน มีความละมุนละไมและโรแมนติกเป็นกันเอง",
+                "occ-2-psy": "สีชมพูหรืองาช้างส่งผ่านความประทับใจที่นุ่มนวล เป็นมิตร สบายตา ชวนให้เปิดอกพูดคุย",
+                "occ-3-badge": "Special Party",
+                "occ-3-title": "งานสังสรรค์ & ปาร์ตี้สปอตไลท์",
+                "occ-3-desc": "ต้องการความ เฉิดฉาย มั่นใจ สนุกสนาน ดึงดูดคู่สายตาและเป็นจุดเด่นท่ามกลางผู้คนในงานเลี้ยง",
+                "occ-3-psy": "สีแดงกระตุ้นความตื่นเต้นและมีชีวิตชีวา ตัดกับความระยิบระยับสีทองหรูหรา",
+                "palettes-badge": "The Color Schemes",
+                "palettes-title": "พาเลตต์สีแนะนำ & เทคนิคการแต่งกาย",
+                "palettes-desc": "เจาะลึกรายละเอียดการมิกซ์แอนด์แมทช์สำหรับอันเดอร์โทนแต่ละประเภท เพื่อให้ทุกคนเกิดผลลัพธ์การแต่งตัวที่ปังที่สุด",
+                "faq-title": "เกร็ดความรู้ & คำถามพบบ่อย",
+                "faq-1-q": "Q: หากใส่สีที่อยู่นอกพาเลตต์ที่เราไม่เหมาะสมจะเกิดอะไรขึ้น?",
+                "faq-1-a": "ไม่ใช่ว่าเราจะใส่สีนอกเหนือจากอันเดอร์โทนตัวเองไม่ได้เลยครับ เพียงแต่สีที่ตรงพาเลตต์จะช่วยส่งเสริมเราแบบธรรมชาติอย่างง่ายที่สุด หากต้องการสวมใส่สีนอกเหนือพาเลตต์ แนะนำให้นำสีนั้นไปอยู่ในท่อนล่างแทน และใช้สีที่ใช่เป็นเสื้อตัวบนหรือผ้าพันคอเพื่อรักษาความผ่องของใบหน้าไว้",
+                "faq-2-q": "Q: แสงไฟในห้องมีผลต่อการวิเคราะห์ผิวหรือไม่?",
+                "faq-2-a": "มีผลอย่างมากครับ! การวิเคราะห์ด้วยตัวเองควรสังเกตด้วยแสงแดดธรรมชาติในเวลากลางวัน (เช่น ริมหน้าต่างหรือระเบียง) เพราะแสงไฟส้มหรือฟลูออเรสเซนต์ในห้องจะทำให้สีผิวและเส้นเลือดคลาดเคลื่อนได้ง่าย",
+                "footer-dev-by": "ผู้พัฒนาเว็บไซต์",
+                "footer-copyright": "© 2026 Match Your Shade. รังสรรค์ด้วยความรู้เรื่องทฤษฎีสีและศิลปะแฟชั่นเพื่อประโยชน์และการเสริมความมั่นใจ"
+            },
+            en: {
+                "logo-text": "Match Your Shade",
+                "nav-about": "What is Undertone?",
+                "nav-quiz": "Skin Quiz",
+                "nav-tryon": "Dressing Room",
+                "nav-style": "Style Guide ✨",
+                "nav-palettes": "Palettes",
+                "hero-badge": "Personal Color & Style Guide",
+                "hero-title-1": "Unlock Your Confidence",
+                "hero-title-2": "Find the Perfect Colors",
+                "hero-title-3": "and Styles",
+                "hero-desc": "Confidence does not only come from shirt colors, but also from the right body shape templates and social occasions. Discover your ultimate outfit match now!",
+                "hero-cta-quiz": "Analyze Skin Undertone",
+                "hero-cta-style": "Explore Shapes Guide",
+                "about-title": "Understanding: What is Undertone?",
+                "about-subtitle": "The secret to glowing skin relies on your true undertone underneath the surface, not just outer shade.",
+                "about-card1-title": "Skin Tone vs Undertone",
+                "about-card1-desc": "Skin Tone is the surface color which can change (tanning, brightening), whereas Undertone is the genetic hue beneath your skin that stays forever.",
+                "about-card2-title": "Glow Effortlessly",
+                "about-card2-desc": "When wearing colors that align with your true undertone, it naturally minimizes signs of fatigue, brightens your face, and yields a healthy, youthful look.",
+                "about-sub-title": "3 Core Undertone Categories",
+                "about-warm-name": "Warm Undertone",
+                "about-warm-desc": "Yellow, peach, or golden hues. Veins appear greenish under natural light. Gold jewelry complements this skin type beautifully.",
+                "about-cool-name": "Cool Undertone",
+                "about-cool-desc": "Pink, red, or bluish hues. Veins appear blue or purple. Silver ornaments accentuate this skin type perfectly.",
+                "about-neutral-name": "Neutral Undertone",
+                "about-neutral-desc": "A balanced blend of pink and yellow. Veins can appear both blue and green. Looks stunning with both silver and gold accessories.",
+                "quiz-title": "Undertone Analyzer Quiz",
+                "quiz-sub": "Takes only 1 minute to discover your ultimate matching palette.",
+                "quiz-res-badge": "Your Personal Skin Analysis is",
+                "quiz-btn-restart": "Restart Quiz",
+                "quiz-btn-go": "Explore Your Palette",
+                "tryon-title": "Interactive Dressing Room",
+                "tryon-subtitle": "Select a palette group or use the custom color picker to dynamically see garments adapt and review skin response!",
+                "tryon-select-title": "Choose Preview Palette",
+                "tryon-swatches-label": "Click on any color to wear:",
+                "tryon-custom-color-title": "🎨 Mode: Custom Color Picker",
+                "tryon-custom-color-desc": "Pick any color in the universe to analyze and test on the avatar model instantly.",
+                "tryon-analysis-placeholder": "Awaiting color selection...",
+                "tryon-advice-placeholder": "Select a shade to evaluate skin coordination.",
+                "model-adjust-skin": "1. Adjust Model Skin Tone",
+                "model-adjust-style": "2. Select Hair, Clothing & Accessories",
+                "hair-bob": "Short Bob",
+                "hair-long": "Long Wavy",
+                "hair-pixie": "Pixie Cut",
+                "cloth-tshirt": "T-Shirt",
+                "cloth-vneck": "V-Neck Dress",
+                "cloth-blazer": "Chic Blazer",
+                "cloth-dress": "Evening Gown",
+                "jewel-none": "Jewelry: None",
+                "jewel-gold": "Gold Chain ✨",
+                "jewel-silver": "Silver Chain 💎",
+                "style-badge": "Style Matrix Guide",
+                "style-title": "Art of Harmonious Outfitting",
+                "style-desc": "Dress like a pro by studying your body silhouette ratios, facial contrast level, and the social psychology of color schemes.",
+                "style-tab-1": "1. Body Silhouette",
+                "style-tab-2": "2. Contrast Level",
+                "style-tab-3": "3. Occasion Rules",
+                "shape-hg-title": "Hourglass",
+                "shape-pear-title": "Pear / Triangle",
+                "shape-apple-title": "Apple / Round",
+                "shape-rect-title": "Rectangle",
+                "shape-inv-title": "Inverted Triangle",
+                "shape-card-title": "Silhouette Definition:",
+                "shape-dos-label": "Best Garment Fits:",
+                "shape-donts-label": "Styles to Avoid:",
+                "contrast-title": "What is Contrast Level?",
+                "contrast-desc": "In addition to undertones, the value contrast between your skin, hair, and eyes determines how intense your color blocks should be.",
+                "contrast-high-badge": "High Contrast",
+                "contrast-high-title": "High Contrast Profile",
+                "contrast-high-desc": "Clear separation on your face, e.g., very pale skin paired with deep black hair, or very dark skin with bright eyes.",
+                "contrast-tip-label": "💡 Recommendation:",
+                "contrast-high-tip": "Looks incredible in high-contrast duos (e.g., black and white, or cobalt blue paired with rich gold).",
+                "contrast-med-badge": "Medium Contrast",
+                "contrast-med-title": "Medium Contrast Profile",
+                "contrast-med-desc": "Moderate differences, such as warm honey skin paired with espresso hair, or golden undertones with chestnut hair.",
+                "contrast-med-tip": "Choose nicely balanced pairs. Avoid mixing extreme neon lights directly alongside pitch black.",
+                "contrast-low-badge": "Low Contrast",
+                "contrast-low-title": "Low Contrast Profile",
+                "contrast-low-desc": "Symmetrical tones, e.g., tanned skin with soft golden-brown hair, or light skin with white-blonde hair.",
+                "contrast-low-tip": "Go for luxurious Monochromatic, Tone-on-Tone, or soft Muted colors to keep a rich, elegant look.",
+                "occasion-title": "Psychology & Occasions Matching",
+                "occ-1-badge": "Job Interview",
+                "occ-1-title": "Formal & Career Interviews",
+                "occ-1-desc": "Create a trustworthy, tidy, sincere, and professional first impression.",
+                "occ-psy-label": "💡 Color Psychology:",
+                "occ-1-psy": "Navy blue conveys intelligence and stability, while gray provides professional neutrality.",
+                "occ-2-badge": "First Date",
+                "occ-2-title": "Impressive First Dates",
+                "occ-2-desc": "Build an approachable, warm, gentle, and romantically soothing aura.",
+                "occ-2-psy": "Dusty pink and cream promote friendliness, soothing the eyes for a flowing conversation.",
+                "occ-3-badge": "Special Party",
+                "occ-3-title": "Social Parties & Spotlights",
+                "occ-3-desc": "Radiate sheer confidence, excitement, and draw attention as a social highlight.",
+                "occ-3-psy": "Ruby red stimulates social energy, which shines best when trimmed with precious gold.",
+                "palettes-badge": "The Color Schemes",
+                "palettes-title": "Recommended Palettes & Styling",
+                "palettes-desc": "Deep dive into the curated mix-and-match palettes for each skin undertone.",
+                "faq-title": "Beauty & Fashion FAQs",
+                "faq-1-q": "Q: What happens if I wear colors outside my personal palette?",
+                "faq-1-a": "You can still wear them! Simply place non-matching colors on your lower body (pants/skirts) and keep your recommended colors near your face.",
+                "faq-2-q": "Q: Does room lighting affect skin undertone testing?",
+                "faq-2-a": "Yes! Analyze your skin under natural daylight. Warm interior bulbs or florescent lights can alter vascular colors significantly.",
+                "footer-dev-by": "Website Developer",
+                "footer-copyright": "© 2026 Match Your Shade. Handcrafted with color theory and fashion rules to elevate your daily confidence."
+            },
+            zh: {
+                "logo-text": "Match Your Shade",
+                "nav-about": "什么是肤色底色？",
+                "nav-quiz": "测试底色",
+                "nav-tryon": "虚拟试衣间",
+                "nav-style": "款式指南 ✨",
+                "nav-palettes": "推荐色板",
+                "hero-badge": "个人色彩与款式指南",
+                "hero-title-1": "解锁您的穿搭自信",
+                "hero-title-2": "寻找最完美的色彩",
+                "hero-title-3": "与穿搭款式",
+                "hero-desc": "真正的自信不仅源自衣服的颜色，更源自完美的版型比例以及得体的场合搭配。即刻探索专属于您的色彩奇迹！",
+                "hero-cta-quiz": "分析肤色底色",
+                "hero-cta-style": "探索版型指南",
+                "about-title": "揭秘：什么是底色 (Undertone)？",
+                "about-subtitle": "肌肤散发魅力的秘密不在于表皮白皙或黝黑，而在于皮肤下层真正的“底色色调”。",
+                "about-card1-title": "表皮色 (Skin Tone) 与底色",
+                "about-card1-desc": "表皮色会随日晒等环境变化，而皮肤底色是由基因决定的，终身不会改变。",
+                "about-card2-title": "穿出自带光芒的气场",
+                "about-card2-desc": "选择与真实底色相符的服饰，能够自然淡化倦容，提亮面部气色，让您看起来健康又显年轻。",
+                "about-sub-title": "三大核心底色类型",
+                "about-warm-name": "暖调肤色 (Warm Undertone)",
+                "about-warm-desc": "偏黄、蜜桃色或金色调。自然光下静脉呈绿色。佩戴黄金饰品能最大限度提亮面部肤色。",
+                "about-cool-name": "冷调肤色 (Cool Undertone)",
+                "about-cool-desc": "偏粉红、红润或偏蓝色调。静脉呈蓝色或紫色。佩戴银饰或白金能呈现最佳光泽感。",
+                "about-neutral-name": "中性肤色 (Neutral Undertone)",
+                "about-neutral-desc": "介于粉调与黄调之间的完美平衡。静脉呈现蓝绿交织。不论金饰还是银饰都能轻松驾驭。",
+                "quiz-title": "底色分析小测试",
+                "quiz-sub": "只需1分钟，找到最适合您皮肤的宝藏色板。",
+                "quiz-res-badge": "您的肤色底色分析结果为",
+                "quiz-btn-restart": "重新测试",
+                "quiz-btn-go": "查看专属色板",
+                "tryon-title": "虚拟互动试衣间",
+                "tryon-subtitle": "点击底色页签或使用自由选色器，实时在模特身上测试服装颜色，并查看皮肤协调度评测！",
+                "tryon-select-title": "选择测试色系",
+                "tryon-swatches-label": "点击小色块进行试穿：",
+                "tryon-custom-color-title": "🎨 自由选色器模式 (Custom Color Picker)",
+                "tryon-custom-color-desc": "您可以选择任意色彩来测试并实时进行色彩属性分析。",
+                "tryon-analysis-placeholder": "正在等待选色...",
+                "tryon-advice-placeholder": "在上方点击色块以评测肤色搭配效果。",
+                "model-adjust-skin": "1. 调整模特肤色",
+                "model-adjust-style": "2. 自定义发型、服装与配饰",
+                "hair-bob": "波波短发",
+                "hair-long": "波浪长发",
+                "hair-pixie": "精灵短发",
+                "cloth-tshirt": "经典圆领衫",
+                "cloth-vneck": "V领连衣裙",
+                "cloth-blazer": "时尚西装",
+                "cloth-dress": "优雅晚礼服",
+                "jewel-none": "配饰：无",
+                "jewel-gold": "金项链 ✨",
+                "jewel-silver": "银项链 💎",
+                "style-badge": "Style Matrix Guide",
+                "style-title": "个人身形款式搭配法法则",
+                "style-desc": "通过学习个人身形比例、面部对比度级别以及服装色彩心理学，让日常穿搭更有高级感。",
+                "style-tab-1": "1. 身形轮廓",
+                "style-tab-2": "2. 面部对比度",
+                "style-tab-3": "3. 场合美学",
+                "shape-hg-title": "沙漏型身形",
+                "shape-pear-title": "梨型身形",
+                "shape-apple-title": "苹果型身形",
+                "shape-rect-title": "矩形身形",
+                "shape-inv-title": "倒三角身形",
+                "shape-card-title": "身形特征定义：",
+                "shape-dos-label": "最佳穿搭推荐：",
+                "shape-donts-label": "应当避免的款式：",
+                "contrast-title": "什么是对比度级别？",
+                "contrast-desc": "除了底色之外，皮肤、头发和眼睛颜色之间的明暗对比度，也决定了您能驾驭多强烈的色块对比。",
+                "contrast-high-badge": "高对比度",
+                "contrast-high-title": "高对比度面部轮廓",
+                "contrast-high-desc": "面部颜色差异极高。例如：极白皙的皮肤配浓密的乌黑秀发，或极深色皮肤配明亮的眼睛。",
+                "contrast-tip-label": "💡 穿搭建议：",
+                "contrast-high-tip": "非常适合高对比度的撞色搭配（如黑白配，或皇家蓝配金色），能极大地衬托面部轮廓。",
+                "contrast-med-badge": "中对比度",
+                "contrast-med-title": "中对比度面部轮廓",
+                "contrast-med-desc": "中度明暗对比。例如：蜜糖色皮肤配深棕发色，或黄白皮肤配红棕色发色。",
+                "contrast-med-tip": "选择柔和平衡的过渡色，避免直接用极亮荧光色搭配深黑。",
+                "contrast-low-badge": "低对比度",
+                "contrast-low-title": "低对比度面部轮廓",
+                "contrast-low-desc": "整体色彩和谐统一。例如：小麦肤色搭配浅金棕发色，或白皙皮肤配亚麻浅发色。",
+                "contrast-low-tip": "非常推荐同色系 (Monochrome) 或柔和的莫兰迪色穿搭，能呈现极致高级、沉稳的气场。",
+                "occasion-title": "场合色彩心理学与搭配指南",
+                "occ-1-badge": "Job Interview",
+                "occ-1-title": "求职面试与正式汇报场合",
+                "occ-1-desc": "塑造专业、自律、可信赖且诚恳稳重的第一印象。",
+                "occ-psy-label": "💡 穿搭心理学：",
+                "occ-1-psy": "藏蓝色展现智慧和沉稳，搭配灰色能完美体现职业化的严谨态度。",
+                "occ-2-badge": "First Date",
+                "occ-2-title": "第一次约会的甜蜜印象",
+                "occ-2-desc": "营造温和、亲近、温柔且极具亲和力的浪漫气场。",
+                "occ-2-psy": "柔粉色和米色能带来亲切感，柔和的视觉效果能让彼此交流更舒心自如。",
+                "occ-3-badge": "Special Party",
+                "occ-3-title": "派对宴会与焦点闪耀时刻",
+                "occ-3-desc": "释放自信与欢快的气息，在人群和聚光灯下脱颖而出。",
+                "occ-3-psy": "红宝石色能极大地刺激视觉活力，点缀华丽的金饰更显尊贵不凡。",
+                "palettes-badge": "The Color Schemes",
+                "palettes-title": "推荐色板与搭配技巧",
+                "palettes-desc": "深度解析适合各底色皮肤的色彩穿搭公式，轻松穿出高级感。",
+                "faq-title": "美学与时尚常见问题",
+                "faq-1-q": "Q: 如果穿了专属色板以外的颜色会怎么样？",
+                "faq-1-a": "完全没关系！只需将不相符的颜色穿在下半身（如裤子、半裙），在靠近面部的上半身保留专属推荐色即可。",
+                "faq-2-q": "Q: 房间里的灯光会影响皮肤底色测试吗？",
+                "faq-2-a": "会产生很大影响。请务必在白天充足的自然光线下观察，室内偏黄的暖光或荧光灯会严重干扰静脉颜色的判断。",
+                "footer-dev-by": "网站开发人员",
+                "footer-copyright": "© 2026 Match Your Shade. 结合色彩美学与高级服装版型比例设计，为您带来加倍穿衣自信。"
+            }
+        };
+
+        // --- THEME ENGINE ---
+        let currentTheme = 'light';
+        function setTheme(themeName) {
+            currentTheme = themeName;
+            document.body.className = '';
+            if (themeName === 'dark') {
+                document.body.classList.add('theme-dark');
+            } else if (themeName === 'eyecare') {
+                document.body.classList.add('theme-eyecare');
+            }
+            
+            // Adjust active state button classes
+            const themes = ['light', 'dark', 'eyecare'];
+            themes.forEach(t => {
+                const btn = document.getElementById(`btn-theme-${t}`);
+                if (t === themeName) {
+                    btn.className = "p-1.5 rounded-lg text-xs font-semibold bg-white text-stone-900 shadow-sm transition-all";
+                } else {
+                    btn.className = "p-1.5 rounded-lg text-xs font-semibold hover:bg-stone-200 dark:hover:bg-stone-700 transition-all";
+                }
+            });
+        }
+
+        // --- LANGUAGE SWITCHER ENGINE ---
+        function changeLanguage(lang) {
+            currentLang = lang;
+            
+            // 1. Update document attributes & simple translations
+            document.documentElement.lang = lang;
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(elem => {
+                const key = elem.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    elem.innerHTML = translations[lang][key];
+                }
+            });
+
+            // 2. Re-render dynamic components
+            renderQuestion();
+            renderPalettesCards();
+            updateShapeDisplay();
+        }
+
+        // --- DYNAMIC DATA BY LANGUAGES ---
+        const quizQuestionsI18n = {
+            th: [
+                {
+                    question: "1. ลองสังเกตสีของเส้นเลือดบริเวณข้อมือใต้แสงแดดธรรมชาติสิครับ:",
+                    choices: [
+                        { text: "เห็นเป็นสีเขียวชัดเจน (Greenish)", value: "warm" },
+                        { text: "เห็นเป็นสีน้ำเงินหรือสีม่วง (Blue/Purple)", value: "cool" },
+                        { text: "อืม...แยกไม่ค่อยออก มีทั้งเขียวปนม่วงน้ำเงินผสมกันไปหมด", value: "neutral" }
+                    ]
+                },
+                {
+                    question: "2. เวลาใส่เครื่องประดับประเภท โลหะสีทอง เทียบกับสีเงิน โทนสีไหนช่วยขับผิวให้คุณดูหรูหราขึ้น?",
+                    choices: [
+                        { text: "ทองคำเหลืองเด่นสง่าสว่างสุดๆ (Gold)", value: "warm" },
+                        { text: "เครื่องประดับเงินหรือทองคำขาว ใส่แล้วผิวผ่องกระจ่างตา (Silver)", value: "cool" },
+                        { text: "ใส่ได้ทั้งคู่เลย รู้สึกว่าสวยแพงไปคนละแบบ", value: "neutral" }
+                    ]
+                },
+                {
+                    question: "3. เมื่อคุณต้องไปทำกิจกรรมกลางแจ้งตากแดดจัดๆ ผิวมีปฏิกิริยาอย่างไร?",
+                    choices: [
+                        { text: "ผิวคล้ำสีแทนขึ้นอย่างรวดเร็ว แต่มักจะไม่ค่อยมีอาการแสบแดง", value: "warm" },
+                        { text: "ผิวเปลี่ยนเป็นสีแดงแสบร้อนอย่างง่ายดาย มีอาการไหม้แดงก่อน", value: "cool" },
+                        { text: "มีอาการแดงๆ บ้างช่วงแรก หลังจากนั้นก็กลายเป็นสีสองสีขึ้นเล็กน้อย", value: "neutral" }
+                    ]
+                },
+                {
+                    question: "4. เมื่อหยิบเสื้อยืดสีขาวกระดาษพึ่งซื้อใหม่ เทียบกับสีขาวครีมไอวอรี่:",
+                    choices: [
+                        { text: "ทาบสีขาวครีมไอวอรี่แล้วดูสว่าง นวลละมุนตากว่ามาก", value: "warm" },
+                        { text: "ทาบสีขาวจั๊วะหมดจดแล้วหน้าดูสว่างขึ้น ผ่องออร่าจับดีกว่า", value: "cool" },
+                        { text: "ใส่สีไหนก็ไม่ขัดตา ทั้งขาวธรรมดาและขาวงาช้างเลย", value: "neutral" }
+                    ]
+                }
+            ],
+            en: [
+                {
+                    question: "1. Observe the color of the veins on your wrist under natural sunlight:",
+                    choices: [
+                        { text: "Clearly green or olive (Greenish)", value: "warm" },
+                        { text: "Clearly blue, violet, or purple (Blue/Purple)", value: "cool" },
+                        { text: "Difficult to tell, a mix of both green and blue-purple", value: "neutral" }
+                    ]
+                },
+                {
+                    question: "2. When comparing Gold and Silver jewelry, which one flatters your face best?",
+                    choices: [
+                        { text: "Shiny Gold illuminates and brings warmth to my skin.", value: "warm" },
+                        { text: "Silver or Platinum gives my face an instant bright glow.", value: "cool" },
+                        { text: "Both look equally premium on me.", value: "neutral" }
+                    ]
+                },
+                {
+                    question: "3. When exposed to harsh direct sunlight, how does your skin react?",
+                    choices: [
+                        { text: "Tans quickly and rarely experiences sunburns or redness.", value: "warm" },
+                        { text: "Burns easily, turning bright red; rarely tans.", value: "cool" },
+                        { text: "Turns slightly pink/red at first, then settles into a moderate tan.", value: "neutral" }
+                    ]
+                },
+                {
+                    question: "4. When placing a stark, pure white T-shirt next to an off-white/ivory one:",
+                    choices: [
+                        { text: "Off-White/Ivory makes me look vibrant and healthy.", value: "warm" },
+                        { text: "Stark, crisp white makes my skin glow and pop.", value: "cool" },
+                        { text: "Both look perfect, neither washes me out.", value: "neutral" }
+                    ]
+                }
+            ],
+            zh: [
+                {
+                    question: "1. 在自然光线下观察手腕处的血管颜色：",
+                    choices: [
+                        { text: "清晰呈现绿色或橄榄绿 (Greenish)", value: "warm" },
+                        { text: "清晰呈现蓝色、紫色或紫罗兰色 (Blue/Purple)", value: "cool" },
+                        { text: "难以分辨，蓝绿色和紫色混合在一起", value: "neutral" }
+                    ]
+                },
+                {
+                    question: "2. 佩戴金饰和银饰对比，哪一种能让您面部更显尊贵高级？",
+                    choices: [
+                        { text: "黄金饰品让我更有光彩、更温润。", value: "warm" },
+                        { text: "银饰或白金饰品让我的脸部瞬间明亮白皙。", value: "cool" },
+                        { text: "两者都很合适，各有千秋。", value: "neutral" }
+                    ]
+                },
+                {
+                    question: "3. 在烈日下进行户外活动时，您的皮肤会有什么反应？",
+                    choices: [
+                        { text: "极易晒黑，很少出现晒伤或红肿脱皮。", value: "warm" },
+                        { text: "极易晒红晒伤，先发红然后很久才退红，很难晒黑。", value: "cool" },
+                        { text: "起初有些轻微发红，过几天后会慢慢变成微黑的小麦色。", value: "neutral" }
+                    ]
+                },
+                {
+                    question: "4. 当把刚买的纯白色T恤与米白色（象牙白）进行对比时：",
+                    choices: [
+                        { text: "米白/象牙色让我的气色看起来更健康柔和。", value: "warm" },
+                        { text: "纯白色能让我的肤色显得格外白皙有神采。", value: "cool" },
+                        { text: "穿哪种白色都很协调，没有明显的违和感。", value: "neutral" }
+                    ]
+                }
+            ]
+        };
+
+        let currentQuestionIndex = 0;
+        let scores = { warm: 0, cool: 0, neutral: 0 };
+
+        function renderQuestion() {
+            const container = document.getElementById('quiz-question-container');
+            const progress = document.getElementById('quiz-progress');
+            if (!progress) return;
+            
+            const list = quizQuestionsI18n[currentLang];
+            progress.innerText = currentLang === 'th' ? `คำถาม ${currentQuestionIndex + 1} จาก ${list.length}` : 
+                                 currentLang === 'en' ? `Question ${currentQuestionIndex + 1} of ${list.length}` : 
+                                 `问题 ${currentQuestionIndex + 1} / ${list.length}`;
+            
+            const q = list[currentQuestionIndex];
+            document.getElementById('quiz-question').innerText = q.question;
+            
+            const choicesContainer = document.getElementById('quiz-choices');
+            choicesContainer.innerHTML = '';
+            
+            q.choices.forEach((choice, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full p-4 text-left border custom-border hover:border-amber-400 hover:bg-amber-500/10 rounded-2xl transition-all duration-150 text-sm font-medium focus:outline-none flex justify-between items-center group custom-card";
+                btn.innerHTML = `
+                    <span>${choice.text}</span>
+                    <span class="w-6 h-6 rounded-full border custom-border flex items-center justify-center group-hover:border-amber-500 group-hover:bg-stone-900 group-hover:text-white dark:group-hover:text-amber-400 transition-all text-xs">→</span>
+                `;
+                btn.onclick = () => selectAnswer(choice.value);
+                choicesContainer.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(value) {
+            scores[value]++;
+            const list = quizQuestionsI18n[currentLang];
+            if (currentQuestionIndex < list.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        const quizResultsI18n = {
+            th: {
+                warm: {
+                    title: "Warm Undertone (ผิวโทนอุ่น)",
+                    desc: "ผิวของคุณมีความโดดเด่นด้วยเม็ดสีทองอ่อนหวาน มีความอบอุ่นละมุนละไม เสื้อผ้าสีในกลุ่ม Earth Tone เช่น สีส้มอิฐ แดงคอร์รัล เขียวโอลีฟ และเหลืองมัสตาร์ด จะทำให้คุณดูลุ่มลึก น่ามอง และสง่างามอย่างเป็นธรรมชาติที่สุดครับ!"
+                },
+                cool: {
+                    title: "Cool Undertone (ผิวโทนเย็น)",
+                    desc: "อันเดอร์โทนผิวของคุณเอนเอียงไปทางสีชมพู อัญมณี หรือท้องทะเลที่สวยงาม สีโทนเย็นอย่างสีน้ำเงินสด (Royal Blue) ชมพูเชอร์รี่ แดงก่ำทับทิม และสีเขียวมรกต จะยิ่งช่วยขับสีผิวคุณให้สว่างสดใสเป็นพิเศษ ราวกับส่องแสงออร่าได้ด้วยตัวเองครับ!"
+                },
+                neutral: {
+                    title: "Neutral Undertone (ผิวโทนกลาง)",
+                    desc: "คุณเป็นหนึ่งในกลุ่มบุคคลที่แสนน่าอิจฉา! ผิวของคุณมีความสมดุลระหว่างโทนเหลืองและชมพูอย่างเป็นธรรมชาติ ทำให้ใส่เสื้อผ้าสีสันต่างๆ ได้ง่าย เกือบทุกสีจะออกมาดูดี โดยเฉพาะสีโทนกลางๆ แดงตุ่นๆ นู้ดเบจ และสีเขียวหยกหม่นครับ!"
+                }
+            },
+            en: {
+                warm: {
+                    title: "Warm Undertone Style",
+                    desc: "Your skin glows with golden, peach, and honey pigments. Warm Earth Tones like terracotta, olive green, rich amber, and golden mustard make you look deep, sophisticated, and incredibly premium!"
+                },
+                cool: {
+                    title: "Cool Undertone Style",
+                    desc: "Your undertone sparkles in majestic pinks, silvers, and deep blues. Cool Jewel Tones such as royal blue, ruby red, emerald, and lavender bring immense radiance and glow to your face automatically!"
+                },
+                neutral: {
+                    title: "Neutral Undertone Style",
+                    desc: "You have a balanced natural beauty with both warm and cool pigments. You can effortlessly rock almost any color! Soft muted colors like sage green, dusty rose, and classic navy look exceptionally high-fashion on you."
+                }
+            },
+            zh: {
+                warm: {
+                    title: "暖色调肤色 (Warm Undertone)",
+                    desc: "您的皮肤拥有温暖迷人的金色、蜜桃色底蕴。穿搭大地色系（如砖橙色、橄榄绿、琥珀黄和芥末黄）能让您的气质显得深沉饱满、优雅高贵且自然亮丽！"
+                },
+                cool: {
+                    title: "冷色调肤色 (Cool Undertone)",
+                    desc: "您的底色散发着珠宝般迷人的粉紫与冷蓝色调。皇家蓝、宝石红、祖母绿和薰衣草紫等冷调珠宝色系，能瞬间为您面部提亮，自带明星光环！"
+                },
+                neutral: {
+                    title: "中性调肤色 (Neutral Undertone)",
+                    desc: "您拥有令人羡慕的黄金平衡底色，完美兼具暖色与冷色基因。几乎任何衣服颜色在您身上都十分和谐！烟灰绿、玫瑰粉、和经典藏蓝色能让您轻松穿出顶级高级感。"
+                }
+            }
+        };
+
+        function showQuizResult() {
+            document.getElementById('quiz-question-container').classList.add('hidden');
+            const resultArea = document.getElementById('quiz-result-container');
+            resultArea.classList.remove('hidden');
+
+            const progress = document.getElementById('quiz-progress');
+            progress.innerText = currentLang === 'th' ? "สิ้นสุดการทดสอบ" : currentLang === 'en' ? "Quiz Finished" : "测试结束";
+
+            let finalUndertone = "neutral";
+            if (scores.warm > scores.cool && scores.warm > scores.neutral) {
+                finalUndertone = "warm";
+            } else if (scores.cool > scores.warm && scores.cool > scores.neutral) {
+                finalUndertone = "cool";
+            }
+
+            const activeResult = quizResultsI18n[currentLang][finalUndertone];
+            document.getElementById('result-title').innerText = activeResult.title;
+            document.getElementById('result-description').innerText = activeResult.desc;
+            
+            const actionBtn = document.getElementById('result-action-btn');
+            actionBtn.onclick = () => switchTryOnTab(finalUndertone);
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            scores = { warm: 0, cool: 0, neutral: 0 };
+            document.getElementById('quiz-question-container').classList.remove('hidden');
+            document.getElementById('quiz-result-container').classList.add('hidden');
+            renderQuestion();
+        }
+
+        // --- STREAMING_CHUNK: Coding the Style Matrix and custom color evaluation mechanics... ---
+        // --- CUSTOM COLOR PICKER ANALYZER ---
+        function handleCustomColor(hexColor) {
+            // Update UI components
+            document.getElementById('custom-color-hex').innerText = hexColor.toUpperCase();
+            
+            // Simple HSV/HSL Analyzer to evaluate if the color is Warm, Cool, or Neutral
+            const r = parseInt(hexColor.substr(1,2), 16);
+            const g = parseInt(hexColor.substr(3,2), 16);
+            const b = parseInt(hexColor.substr(5,2), 16);
+            
+            // RGB to HSL
+            let rNormal = r / 255, gNormal = g / 255, bNormal = b / 255;
+            let max = Math.max(rNormal, gNormal, bNormal), min = Math.min(rNormal, gNormal, bNormal);
+            let h, s, l = (max + min) / 2;
+
+            if (max === min) {
+                h = s = 0; // achromatic
+            } else {
+                let d = max - min;
+                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                switch(max) {
+                    case rNormal: h = (gNormal - bNormal) / d + (gNormal < bNormal ? 6 : 0); break;
+                    case gNormal: h = (bNormal - rNormal) / d + 2; break;
+                    case bNormal: h = (rNormal - gNormal) / d + 4; break;
+                }
+                h /= 6;
+            }
+
+            // Convert Hue to Degrees
+            const hueDegrees = Math.round(h * 360);
+            const satPercent = Math.round(s * 100);
+
+            let analyzedTone = 'neutral';
+            let thAdvice = "", enAdvice = "", zhAdvice = "";
+
+            if (satPercent < 15) {
+                analyzedTone = 'neutral';
+                thAdvice = "สีโทนกลาง (Muted/Neutral) เหมาะกับทุกสีผิว ดูเรียบโก้";
+                enAdvice = "Muted Neutral: Coordinates nicely on all skin types.";
+                zhAdvice = "低饱和中性色：适合所有肤色，呈现极简高级感。";
+            } else if (hueDegrees >= 80 && hueDegrees <= 290) {
+                analyzedTone = 'cool';
+                thAdvice = "สีโทนเย็น (Cool Tone) ช่วยขับผิวกลุ่ม Cool/Neutral ให้สว่าง";
+                enAdvice = "Cool Tone: Flattering on Cool and Neutral skin profiles.";
+                zhAdvice = "冷色调：能显著提亮冷调和中性调肤色。";
+            } else {
+                analyzedTone = 'warm';
+                thAdvice = "สีโทนอุ่น (Warm Tone) เสริมความละมุนอบอุ่นให้ผิวกลุ่ม Warm/Neutral";
+                enAdvice = "Warm Tone: Harmonizes beautifully on Warm and Neutral skins.";
+                zhAdvice = "暖色调：完美烘托暖调和中性调皮肤的温润感。";
+            }
+
+            // Update analysis text based on lang
+            const analysisContainer = document.getElementById('custom-color-analysis');
+            analysisContainer.innerText = currentLang === 'th' ? thAdvice : currentLang === 'en' ? enAdvice : zhAdvice;
+
+            // Wear on Model
+            updateModelColor(hexColor, hexColor.toUpperCase(), currentLang === 'th' ? thAdvice : currentLang === 'en' ? enAdvice : zhAdvice);
+        }
+
+        // --- STYLE MATRIX CONTROLLER ---
+        function switchStyleTab(tabId) {
+            const tabs = ['shape', 'contrast', 'occasion'];
+            tabs.forEach(tab => {
+                document.getElementById(`content-style-${tab}`).classList.add('hidden');
+                const btn = document.getElementById(`btn-tab-${tab}`);
+                btn.className = "flex-1 py-3 px-4 text-xs md:text-sm font-semibold rounded-xl text-stone-400 hover:text-white transition-all";
+            });
+
+            document.getElementById(`content-style-${tabId}`).classList.remove('hidden');
+            document.getElementById(`btn-tab-${tabId}`).className = "flex-1 py-3 px-4 text-xs md:text-sm font-semibold rounded-xl bg-amber-500 text-stone-950 shadow-md transition-all";
+        }
+
+        // --- BODY SHAPES DATA MATRIX ---
+        const bodyShapesData = {
+            th: {
+                hourglass: {
+                    title: "Hourglass Shape",
+                    def: "มีขนาดรอบอกและรอบสะโพกที่สมดุลกันอย่างเห็นได้ชัด และมีขนาดรอบเอวที่คอดกิ่วชัดเจนกว่าส่วนอื่นประมาณ 8-10 นิ้วขึ้นไป ถือว่าเป็นรูปทรงที่มีความโค้งเว้าสมบูรณ์แบบที่สุด",
+                    dos: ["เดรสเข้ารูปเพื่ออวดสัดส่วนโค้งเว้า", "เสื้อคอวี คอคว้าน ช่วยขับเน้นช่วงลำคอ", "กางเกงเอวสูงรัดกระชับเน้นรอบเอว", "คาดเข็มขัดทับเสื้อคลุมเดรสช่วยดึงสายตา"],
+                    donts: ["เสื้อผ้าสไตล์โอเวอร์ไซส์ (Oversized) บดบังส่วนเว้าส่วนโค้ง", "เสื้อคอตั้งสูงเกินไป (High-neck) ทำให้ดูทึบตัน", "การใส่เสื้อตัวยาวปล่อยตรงทู่"]
+                },
+                pear: {
+                    title: "Pear Shape",
+                    def: "มีสัดส่วนของสะโพก ต้นขา และบั้นท้ายที่กว้างหรือใหญ่กว่าช่วงบน (ไหล่และหน้าอก) มีไหล่ที่ค่อนข้างแคบกว่าสะโพกอย่างเห็นได้ชัด",
+                    dos: ["เสื้อที่มีดีเทลแขนพอง ระบาย แขนระบายเพื่อให้ไหล่สมดุล", "กางเกงขาบาน (Wide-leg) ช่วยพรางตาหน้าสะโพก", "กระโปรงทรงเอ (A-line skirt) ยาวระดับเข่า", "เสื้อแต่งดีเทลคอวีปาดกว้าง"],
+                    donts: ["กางเกงสกินนี่ (Skinny pants) รัดรูปช่วงต้นขาเกินไป", "กระโปรงลายขวางขนาดใหญ่เน้นสะโพก", "เสื้อท่อนบนที่ยาวคลุมสะโพกพอดีตัว"]
+                },
+                apple: {
+                    title: "Apple Shape",
+                    def: "มีลำตัวช่วงบนที่ค่อนข้างหนา มีรอบอกกลมกลึง หน้าท้องมีส่วนนูนปานกลางชัดเจน แต่มีจุดเด่นคือเรียวขาและต้นขาที่ค่อนข้างเล็กเรียวสวยงาม",
+                    dos: ["เสื้อคอวี คอคว้านลึก หรือคอป้าย เพื่อลดระดับความกว้างช่วงอก", "เดรสสไตล์เอ็มไพร์ (Empire waist) รัดใต้หน้าอกและบานออกช่วงท้อง", "ใส่กระโปรงสั้นเหนือเข่าเล็กน้อยเพื่ออวดขาเรียว", "กางเกงขากระบอกตรงช่วยดึงมิติความยาว"],
+                    donts: ["กางเกงหรือกระโปรงที่มีรอยจีบพองๆ ช่วงหน้าท้อง", "เสื้อคอเต่าแขนยาวทึบตัน", "เข็มขัดหนาบีบรัดรอบหน้าท้องโดยตรง"]
+                },
+                rectangle: {
+                    title: "Rectangle Shape",
+                    def: "ขนาดของอก เอว และสะโพกมีความกว้างแทบจะเท่ากันทั้งหมดเกือบเป็นเส้นตรง ลำตัวเรียวบาง มีกล้ามเนื้อกระชับ ไม่มีสัดส่วนโค้งเว้าชัดเจน",
+                    dos: ["เสื้อหรือเดรสที่มีระบาย ฟรุ้งฟริ้ง สร้างวอลลุ่มจำลอง", "สวมเข็มขัดเส้นเล็กรัดทับเสื้อผ้าตรงแนวเอวพรางตา", "กระโปรงจับจีบพองออก (Pleated Skirts)", "กางเกงเอวสูงคู่กับเสื้อครอปสั้นพอดีตัว"],
+                    donts: ["เสื้อผ้าทรงกระสอบตรงทื่อยาวลงมาไม่มีจุดคาดเน้นเอว", "เสื้อคอสี่เหลี่ยมแผ่กว้างแบบขอบมุมทื่อ", "กางเกงทรงปล่อยตรงแนวหลวมจัดเกินไป"]
+                },
+                inverted: {
+                    title: "Inverted Triangle",
+                    def: "มีช่วงไหล่และหลังผายสง่า หน้าอกเด่นชัด แต่มีช่วงสะโพก บั้นท้าย และต้นขาที่เล็กแคบเรียวลงมาอย่างเห็นได้ชัด",
+                    dos: ["เสื้อคอวี เสื้อสไตล์ Raglan ช่วยพรางช่วงไหล่", "กางเกงขาบาน (Palazzo) หรือกางเกงทรงคาร์โก้เพิ่มมิติท่อนล่าง", "กระโปรงจับจีบระบายรอบสะโพกพอง", "เสื้อผ้าท่อนบนสีเข้มและท่อนล่างสีสว่าง"],
+                    donts: ["เสื้อเสริมบ่า (Shoulder pads) หรือแขนพองโตบนบ่า", "เสื้อคอปาดสไตล์เกาะอก และสายเดี่ยวเส้นบางเฉียบเน้นมิติไหล่", "กางเกงสกินนี่รัดรูปท่อนล่างจับคู่กับเสื้อตัวใหญ่พอง"]
+                }
+            },
+            en: {
+                hourglass: {
+                    title: "Hourglass Shape",
+                    def: "Perfectly balanced bust and hip dimensions with a highly defined, narrow waist (usually 8-10 inches smaller than bust/hips). Truly a masterpiece silhouette.",
+                    dos: ["Fitted bodycon dresses that accent your natural curves", "V-neck, scoop neck or sweetheart necklines", "High-waist pants that cinch your narrow waistline", "Belts wrapped over blazers or coats to draw visual attention"],
+                    donts: ["Heavy oversized garments that wash out your curves", "Extremely high turtleneck cuts that make you look top-heavy", "Straight shift dresses with zero waist styling"]
+                },
+                pear: {
+                    title: "Pear Shape",
+                    def: "Hips, thighs, and buttocks are significantly wider than the shoulder line. Often characterized by an elegant slim neck and narrow shoulders.",
+                    dos: ["Tops with ruffle sleeves or puff shoulders to balance the hip ratio", "Wide-leg pants or bootcut designs to elongate legs", "Classic knee-length A-line skirts", "Wide V-necks or boatneck styles to broaden shoulders"],
+                    donts: ["Tight skinny jeans that over-accentuate thigh volume", "Large horizontal stripes near hips", "Fitted long tops that end exactly at the widest point of the hips"]
+                },
+                apple: {
+                    title: "Apple Shape",
+                    def: "A fuller midsection and rounder bust area, with minimal waist definition, beautifully contrasted by slender, elegant legs and thighs.",
+                    dos: ["Deep V-necks, scoop necks, or wrap tops that break top volume", "Empire waist dresses that flow smoothly over the stomach", "Short skirts above the knee to proudly showcase your legs", "Straight cut trousers to balance body depth"],
+                    donts: ["Pants/skirts with heavy pleating directly around the waistline", "High turtlenecks with long tight sleeves", "Extremely wide heavy waist belts directly on the tummy"]
+                },
+                rectangle: {
+                    title: "Rectangle Shape",
+                    def: "Bust, waist, and hips are of relatively identical widths with little to no curve definition. Typically an athletic, lean frame.",
+                    dos: ["Garments with ruffles, tiers, or layered visual details to mock curves", "Slim, delicate waist belts over structured outfits", "Flared, pleated, or circle skirts that extend outward", "Cropped tops combined with high-waisted palazzo pants"],
+                    donts: ["Boxy, shapeless shift dresses that drop straight down", "Wide square necklines that emphasize blockiness", "Super slouchy, oversized boyfriend jeans without form"]
+                },
+                inverted: {
+                    title: "Inverted Triangle",
+                    def: "Broad shoulders, straight collarbones, and a prominent upper chest, paired with a narrow waist, slim hips, and slender legs.",
+                    dos: ["Deep V-necklines or Raglan sleeve designs that soften shoulders", "Palazzo pants, cargo pants, or wider utility trousers to build hip volume", "Pleated, flared, or tiered skirts to broaden the lower half", "Darker tops paired with lighter, brighter bottoms"],
+                    donts: ["Heavy shoulder pads or puffy statement sleeves", "Off-the-shoulder boatnecks or spaghetti straps", "Skinny jeans with black dark colors paired with a white puffy top"]
+                }
+            },
+            zh: {
+                hourglass: {
+                    title: "沙漏型身形 (Hourglass Shape)",
+                    def: "胸围与臀围尺寸高度对称平衡，腰部曲线极具美感（腰围通常比胸臀围小8-10英寸以上）。被公认为最具曲线美的黄金身形。",
+                    dos: ["贴合身形的修身连衣裙，完美展现迷人身段", "V领、大圆领或心形领口，延伸颈部线条", "高腰裤装，紧致腰部核心视觉点", "在风衣或连衣裙外系一条皮带，完美强调腰围"],
+                    donts: ["过于宽松肥大的Oversized服装，容易掩盖曲线", "极高领口（如堆堆领），容易显上半身臃肿", "直筒无腰身的长款罩衫"]
+                },
+                pear: {
+                    title: "梨型身形 (Pear Shape)",
+                    def: "臀部、大腿及臀部丰满度显著宽于肩线。通常伴随着纤细的颈部和相对较窄的肩膀。",
+                    dos: ["选择带有泡泡袖、飞飞袖或肩部缀饰的上衣来平衡头肩比", "高腰阔腿裤或微喇裤，能在视觉上拉长双腿", "经典的及膝A字裙（伞裙）", "一字领或宽V领，视觉上拓宽肩部空间"],
+                    donts: ["过于紧绷的铅笔紧身裤，会过分强调大腿最粗处", "臀部大面积横条纹或花纹刺绣裙子", "下摆刚好落在臀部最宽处的修身上衣"]
+                },
+                apple: {
+                    title: "苹果型身形 (Apple Shape)",
+                    def: "上半身及腹部相对饱满，胸围丰满且腰身曲线较不明显，但其绝对优势在于拥有一双令人瞩目的纤细美腿。",
+                    dos: ["V领、大圆领或交领衬衫，能极佳地削减上半身厚重感", "高腰娃娃裙或高帝式（Empire waist）剪裁，在胸下收腰顺流而下", "穿膝盖以上的短裙，大方展示修长纤细的腿部", "直筒牛仔裤或直筒西裤，保持身形上下一致性"],
+                    donts: ["腹部或腰头带有密集折褶设计的裤子或裙子", "高领长袖贴身紧身衫", "在小腹部直接系上又宽又硬的粗皮带"]
+                },
+                rectangle: {
+                    title: "矩形身形 (Rectangle Shape)",
+                    def: "胸围、腰围与臀围宽度几乎一致，身形缺乏明显的弧度起伏，整体线条偏直线、具有健美运动感。",
+                    dos: ["选择带有荷叶边、流苏、层叠蕾丝的上衣，营造曲线错觉", "在衣服腰部系上一根精致的细腰带，强调腰线", "穿大摆百褶裙、蓬蓬裙，向外延伸视觉空间", "短款露脐上衣搭配高腰阔腿长裤"],
+                    donts: ["没有收腰设计的直筒布袋裙或直筒风衣", "过于生硬、外扩的方形领口服饰", "松垮无形且没有腰身的大版工装牛仔裤"]
+                },
+                inverted: {
+                    title: "倒三角身形 (Inverted Triangle)",
+                    def: "肩膀宽阔、锁骨平直，上半身气场强，而腰臀围和大腿则相对纤细，整体呈上宽下窄的沙漏偏向。",
+                    dos: ["V领或斜插肩（Raglan）设计，能弱化肩膀的健壮感", "选择阔腿裤、马裤或工装大口袋长裤，增加下半身量感", "褶皱裙、蛋糕裙，增加臀部视觉丰满度", "上身深色系，下身搭配亮色或浅色系"],
+                    donts: ["带有厚垫肩或泡泡袖、垫肩细节的上衣", "一字肩、抹胸或细吊带，会完全暴露并拓宽双肩", "下身穿深色紧身裤配上身浅色膨胀感外套"]
+                }
+            }
+        };
+
+        let currentActiveShape = 'hourglass';
+
+        function selectBodyShape(shapeId) {
+            currentActiveShape = shapeId;
+            updateShapeDisplay();
+        }
+
+        function updateShapeDisplay() {
+            const shapes = ['hourglass', 'pear', 'apple', 'rectangle', 'inverted'];
+            
+            // Adjust buttons borders
+            shapes.forEach(s => {
+                const btn = document.getElementById(`shape-btn-${s}`);
+                if (!btn) return;
+                if (s === currentActiveShape) {
+                    btn.className = "p-4 rounded-2xl border-2 border-amber-500 bg-stone-800 text-left transition-all";
+                } else {
+                    btn.className = "p-4 rounded-2xl border border-stone-850 bg-stone-800/50 text-left transition-all hover:border-stone-700";
+                }
+            });
+
+            const data = bodyShapesData[currentLang][currentActiveShape];
+            const originalPath = {
+                hourglass: "M 30 10 Q 50 50 30 90 L 70 90 Q 50 50 70 10 Z",
+                pear: "M 45 10 Q 45 40 25 90 L 75 90 Q 55 40 55 10 Z",
+                apple: "M 50 10 C 15 15 15 85 50 90 C 85 85 85 15 50 10 Z",
+                rectangle: "M 32 10 L 32 90 L 68 90 L 68 10 Z",
+                inverted: "M 20 10 L 80 10 L 60 90 L 40 90 Z"
+            };
+
+            const icons = { hourglass: "⌛", pear: "🍐", apple: "🍎", rectangle: "🧱", inverted: "🔻" };
+
+            document.getElementById('shape-icon-large').innerText = icons[currentActiveShape];
+            document.getElementById('shape-title-large').innerText = data.title;
+            document.getElementById('shape-def').innerText = data.def;
+            document.getElementById('shape-svg-path').setAttribute('d', originalPath[currentActiveShape]);
+
+            // Fill DOs & DONTs lists
+            const dosContainer = document.getElementById('shape-dos');
+            dosContainer.innerHTML = '';
+            data.dos.forEach(item => {
+                const li = document.createElement('li');
+                li.innerText = item;
+                dosContainer.appendChild(li);
+            });
+
+            const dontsContainer = document.getElementById('shape-donts');
+            dontsContainer.innerHTML = '';
+            data.donts.forEach(item => {
+                const li = document.createElement('li');
+                li.innerText = item;
+                dontsContainer.appendChild(li);
+            });
+        }
+
+        // --- PALETTES DATA RENDER ENGINE ---
+        const palettesCardData = {
+            th: [
+                {
+                    title: "ทีม Warm Undertone",
+                    badge: "W",
+                    bgClass: "bg-amber-500/10 text-amber-600",
+                    colors: ["#D4AF37", "#9E471C", "#556B2F", "#C19A6B", "#D9822B", "#FFFDD0"],
+                    bestLabel: "สีที่ใช่ (Best Match)",
+                    bestDesc: "เอิร์ธโทน (Earth Tone) แสนอบอุ่น, สีทอง, ส้มอิฐ, เขียวมะกอก, เหลืองมัสตาร์ด และครีมไอวอรี่",
+                    avoidLabel: "สีที่ควรหลีกเลี่ยง (Avoid)",
+                    avoidDesc: "สีโทนเย็นจ๋าๆ หรือสีนีออนซีดๆ เช่น ชมพูบาร์บี้, ม่วงพาสเทล, ฟ้าพาสเทลซีดๆ เพราะจะทำให้ผิวดูเหลืองซีดไร้เลือดฝาด",
+                    jewelLabel: "เครื่องประดับที่เหมาะสม:",
+                    jewelVal: "ทองคำ (Gold Jewel)"
+                },
+                {
+                    title: "ทีม Cool Undertone",
+                    badge: "C",
+                    bgClass: "bg-indigo-500/10 text-indigo-600",
+                    colors: ["#005B94", "#E0115F", "#702963", "#E0B0FF", "#50C878", "#FFFFFF"],
+                    bestLabel: "สีที่ใช่ (Best Match)",
+                    bestDesc: "สีกลุ่มอัญมณีเจิดจรัส (Jewel Tones), สีกรมท่า, ม่วงลาเวนเดอร์, แดงเบอร์กันดี, และสีขาวสว่างหมดจด",
+                    avoidLabel: "สีที่ควรหลีกเลี่ยง (Avoid)",
+                    avoidDesc: "สีเหลืองสด, ส้มสะท้อนแสง, เขียวตองอ่อน เพราะจะแข่งกับผิวทำให้ใบหน้าอมเทาและแลดูโทรมไม่กระจ่างใส",
+                    jewelLabel: "เครื่องประดับที่เหมาะสม:",
+                    jewelVal: "เงิน / ทองคำขาว (Silver)"
+                },
+                {
+                    title: "ทีม Neutral Undertone",
+                    badge: "N",
+                    bgClass: "bg-stone-500/10 text-stone-600",
+                    colors: ["#B19CD9", "#FFD1DC", "#967BB6", "#778899", "#7BC8A4", "#E6D7C3"],
+                    bestLabel: "สีที่ใช่ (Best Match)",
+                    bestDesc: "โชคดีที่สุดเพราะเข้าได้แทบทุกสี! แต่จะเฉิดฉายมากในโทนพาสเทลหม่นอมเทา (Muted Colors) เช่น สีพีชหม่น, นู้ด, กรมท่า, หยก",
+                    avoidLabel: "สีที่ควรหลีกเลี่ยง (Avoid)",
+                    avoidDesc: "ควรเลี่ยงสีที่สว่างจัดหรือฉูดฉาดเกินไปจนดึงสปอตไลท์ไปจากผิวหน้า เช่น สีแดงเพลิงคัตเตอร์ หรือแม่สีน้ำเงินแท้สะท้อนสายตา",
+                    jewelLabel: "เครื่องประดับที่เหมาะสม:",
+                    jewelVal: "เหมาะสมกับทุกโทนสี (All Metals)"
+                }
+            ],
+            en: [
+                {
+                    title: "Warm Undertone Team",
+                    badge: "W",
+                    bgClass: "bg-amber-500/10 text-amber-600",
+                    colors: ["#D4AF37", "#9E471C", "#556B2F", "#C19A6B", "#D9822B", "#FFFDD0"],
+                    bestLabel: "Best Match Colors",
+                    bestDesc: "Warm Earth Tones, pure gold, terracotta, olive green, deep mustard yellow, and ivory cream.",
+                    avoidLabel: "Colors to Avoid",
+                    avoidDesc: "Cool neon hues or dusty pastel blues and barbie pinks, which make your skin look pale or sallow.",
+                    jewelLabel: "Ideal Jewelry Type:",
+                    jewelVal: "Gold Ornaments"
+                },
+                {
+                    title: "Cool Undertone Team",
+                    badge: "C",
+                    bgClass: "bg-indigo-500/10 text-indigo-600",
+                    colors: ["#005B94", "#E0115F", "#702963", "#E0B0FF", "#50C878", "#FFFFFF"],
+                    bestLabel: "Best Match Colors",
+                    bestDesc: "Deep Jewel tones, rich navy, lavender purple, raspberry burgundy, and crisp stark white.",
+                    avoidLabel: "Colors to Avoid",
+                    avoidDesc: "Bright highlighter orange, yellow, and lime green, which clash heavily and wash out your natural face shine.",
+                    jewelLabel: "Ideal Jewelry Type:",
+                    jewelVal: "Silver / Platinum"
+                },
+                {
+                    title: "Neutral Undertone Team",
+                    badge: "N",
+                    bgClass: "bg-stone-500/10 text-stone-600",
+                    colors: ["#B19CD9", "#FFD1DC", "#967BB6", "#778899", "#7BC8A4", "#E6D7C3"],
+                    bestLabel: "Best Match Colors",
+                    bestDesc: "Extremely versatile! Looks exceptional on dusty, muted colors like sage green, old pink, grey jade, and taupe.",
+                    avoidLabel: "Colors to Avoid",
+                    avoidDesc: "Overly high saturated neons or fluorescent fire-engine reds that draw all visual attention away from your face.",
+                    jewelLabel: "Ideal Jewelry Type:",
+                    jewelVal: "Fits all metals gracefully"
+                }
+            ],
+            zh: [
+                {
+                    title: "暖调皮肤小组",
+                    badge: "W",
+                    bgClass: "bg-amber-500/10 text-amber-600",
+                    colors: ["#D4AF37", "#9E471C", "#556B2F", "#C19A6B", "#D9822B", "#FFFDD0"],
+                    bestLabel: "最佳匹配色彩 (Best Match)",
+                    bestDesc: "温暖的大地色系、纯金、红砖色、橄榄绿、姜黄色和柔和的象牙奶油白。",
+                    avoidLabel: "建议避开的色彩 (Avoid)",
+                    avoidDesc: "高冷明亮的荧光芭比粉、香芋紫、极浅冰蓝色，这些颜色会让您的面部显蜡黄、无血气。",
+                    jewelLabel: "理想配饰推荐：",
+                    jewelVal: "金质首饰 (Gold Jewel)"
+                },
+                {
+                    title: "冷调皮肤小组",
+                    badge: "C",
+                    bgClass: "bg-indigo-500/10 text-indigo-600",
+                    colors: ["#005B94", "#E0115F", "#702963", "#E0B0FF", "#50C878", "#FFFFFF"],
+                    bestLabel: "最佳匹配色彩 (Best Match)",
+                    bestDesc: "浓郁的宝石色系、深海军蓝、薰衣草浅紫、勃艮第红和纯粹透亮的极地白。",
+                    avoidLabel: "建议避开的色彩 (Avoid)",
+                    avoidDesc: "亮橙色、明黄色、荧光浅绿。这些颜色会完全盖过您的面部光泽，显得面色暗沉憔悴。",
+                    jewelLabel: "理想配饰推荐：",
+                    jewelVal: "银饰 / 铂金首饰 (Silver / White Gold)"
+                },
+                {
+                    title: "中性皮肤小组",
+                    badge: "N",
+                    bgClass: "bg-stone-500/10 text-stone-600",
+                    colors: ["#B19CD9", "#FFD1DC", "#967BB6", "#778899", "#7BC8A4", "#E6D7C3"],
+                    bestLabel: "最佳匹配色彩 (Best Match)",
+                    bestDesc: "非常幸运！几乎适合所有色调。莫兰迪灰调色系最出彩（如烟灰绿、茱萸粉、豆沙红、浅灰褐色）。",
+                    avoidLabel: "建议避开的色彩 (Avoid)",
+                    avoidDesc: "过于鲜艳夺目的荧光霓虹色，容易喧宾夺主，带走您面部的自然光泽感。",
+                    jewelLabel: "理想配饰推荐：",
+                    jewelVal: "金银首饰完美适配 (All Metals)"
+                }
+            ]
+        };
+
+        function renderPalettesCards() {
+            const container = document.getElementById('palette-cards-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const list = palettesCardData[currentLang];
+            list.forEach(item => {
+                let colorSwatchesHTML = '';
+                item.colors.forEach(hex => {
+                    colorSwatchesHTML += `<div class="w-8 h-8 rounded-full border border-stone-200" style="background-color: ${hex}" title="${hex}"></div>`;
+                });
+
+                const card = document.createElement('div');
+                card.className = "custom-card rounded-3xl p-8 border shadow-sm flex flex-col justify-between";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <span class="w-10 h-10 rounded-xl ${item.bgClass} flex items-center justify-center font-bold">${item.badge}</span>
+                            <h3 class="text-xl font-bold">${item.title}</h3>
+                        </div>
+
+                        <div class="space-y-4 mb-8">
+                            <h4 class="text-xs font-semibold custom-text-muted uppercase tracking-wider">${currentLang === 'th' ? "พาเลตต์แนะนำสำหรับคุณ:" : currentLang === 'en' ? "Recommended Palette:" : "专属推荐色板："}</h4>
+                            <div class="flex flex-wrap gap-2">
+                                ${colorSwatchesHTML}
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 mb-6">
+                            <div>
+                                <h5 class="text-sm font-semibold text-emerald-600 flex items-center gap-2 mb-1.5">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                    ${item.bestLabel}
+                                </h5>
+                                <p class="text-xs custom-text-muted leading-relaxed">${item.bestDesc}</p>
+                            </div>
+                            <div>
+                                <h5 class="text-sm font-semibold text-rose-600 flex items-center gap-2 mb-1.5">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                    ${item.avoidLabel}
+                                </h5>
+                                <p class="text-xs custom-text-muted leading-relaxed">${item.avoidDesc}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 border-t custom-border flex justify-between items-center text-xs custom-text-muted">
+                        <span>${item.jewelLabel}</span>
+                        <strong class="font-semibold text-amber-600">${item.jewelVal}</strong>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // --- TRY-ON DRESSING ROOM PALETTES (PRESETS) ---
+        const tryOnPalettes = {
+            warm: [
+                { name: "Terracotta", hex: "#9E471C", thAdvice: "อบอุ่น ดูกระฉับกระเฉงและน่าสนใจมากที่สุด!", enAdvice: "Active terracotta shade brings exceptional warmth!", zhAdvice: "砖橙色：极致烘托温暖优雅的知性魅力！" },
+                { name: "Olive Green", hex: "#556B2F", thAdvice: "ขับลุคดูเป็นธรรมชาติ สงบและมีความแพง", enAdvice: "Classic nature vibe, rich and exceptionally premium", zhAdvice: "橄榄绿：沉稳自然，自带优雅高贵的复古感。" },
+                { name: "Warm Amber", hex: "#D9822B", thAdvice: "ทำให้ใบหน้าเปล่งปลั่ง สดชื่นดูเข้าถึงง่าย", enAdvice: "Illuminates face gracefully with friendly aesthetics", zhAdvice: "琥珀黄：使面部红润有神，充满阳光般亲和力。" },
+                { name: "Camel Brown", hex: "#C19A6B", thAdvice: "เรียบหรู คลาสสิก เหมาะสำหรับใส่ในงานพิธีการ", enAdvice: "Timeless classic camel shade, ideal for ceremonial wear", zhAdvice: "驼色：经典高雅，非常适合正式与通勤场合。" },
+                { name: "Ivory Cream", hex: "#FFFDD0", thAdvice: "นุ่มนวลชวนฝัน ละมุนใจ สวยนวลสว่างสม่ำเสมอ", enAdvice: "Dreamy ivory glow, smooth and highly soothing to skin", zhAdvice: "象牙白：温润梦幻，提亮肤色且富有温柔气质。" },
+                { name: "Rich Mustard", hex: "#E1AD01", thAdvice: "เสริมบุคลิกภาพที่แจ่มใส ร่าเริงและเต็มไปด้วยพลังงาน", enAdvice: "Sparks joyful warmth and extremely lively visual feedback", zhAdvice: "芥末黄：赋予元气满满的性格魅力，活泼减龄。" }
+            ],
+            cool: [
+                { name: "Sapphire Blue", hex: "#005B94", thAdvice: "สีสุดปังของทีมนี้! ใบหน้าจะดูผ่องสว่างตาเป็นประกาย", enAdvice: "Stunning majestic glow, brings flawless skin reflection!", zhAdvice: "皇家蓝：冷调天花板！让皮肤显得通透白皙、熠熠生辉。" },
+                { name: "Emerald Green", hex: "#50C878", thAdvice: "มอบความรู้สึกสง่างาม น่าค้นหา ดูหรูแพงคลาสสิก", enAdvice: "Deeply charismatic, luxurious, and ultra high-end", zhAdvice: "祖母绿：端庄优雅，透着一股高阶奢华的古典美。" },
+                { name: "Ruby Red", hex: "#E0115F", thAdvice: "ขับใบหน้าสว่างสะกดสายตา มั่นใจเต็มร้อยชวนมอง", enAdvice: "Confident attention-grabber, makes lips and eye details pop", zhAdvice: "红宝石色：极致吸睛的显白神器，自信气场全开。" },
+                { name: "Lavender", hex: "#E0B0FF", thAdvice: "ผิวพรรณดูละมุน สดใสเหมือนดอกไม้ผลิบาน", enAdvice: "Gentle spring glow, highly cute and visually romantic", zhAdvice: "薰衣草紫：温柔缱绻，衬得气色如同春日花朵般娇嫩。" },
+                { name: "Deep Plum", hex: "#702963", thAdvice: "เสริมความน่าดึงดูด น่าเกรงขามและสง่างาม", enAdvice: "Intense royalty feeling, highly majestic and mature", zhAdvice: "深梅子色：平添几分成熟神秘的御姐风范。" },
+                { name: "Stark White", hex: "#FFFFFF", thAdvice: "สะอาดตา มีระเบียบและส่องประกายขับใบหน้า", enAdvice: "Neat, crisp white which acts as a natural spotlight", zhAdvice: "极地白：纯洁无暇，宛若行走的打光板。" }
+            ],
+            neutral: [
+                { name: "Sage Green", hex: "#7BC8A4", thAdvice: "โทนสุภาพที่ทำให้อารมณ์ดี ผ่อนคลายผิวผ่องพอดีตัว", enAdvice: "Pleasant soothing tone, highly relaxed styling", zhAdvice: "鼠尾草绿：柔和治愈，散发着安宁惬意的知性美。" },
+                { name: "Dusty Pink", hex: "#FFD1DC", thAdvice: "หวานอบอุ่นกำลังงาม ไม่เอียนไม่จืดชืดละมุนละไม", enAdvice: "Charming sweet rose shade, elegant without wash-out effect", zhAdvice: "茱萸粉：甜而不腻，带着淡淡烟熏感的优雅柔美。" },
+                { name: "Classic Navy", hex: "#1F305E", thAdvice: "ดูน่าเชื่อถือและเหมาะสมที่สุดกับทุกลักษณะงาน", enAdvice: "Conveys pure intelligence, the best choice for professional meetings", zhAdvice: "深藏蓝：专业且自带权威感，百搭通勤的安全色。" },
+                { name: "Taupe Gray", hex: "#E6D7C3", thAdvice: "เฉดสีเอิร์ธโทนสุดเท่ที่ดูหรู มินิมอล มีสไตล์เรียบเท่", enAdvice: "Chic earthy minimalist shade, highly polished look", zhAdvice: "灰褐色：极致简约的大牌感，流露低调质感。" },
+                { name: "Dusty Purple", hex: "#B19CD9", thAdvice: "เสน่ห์ลึกลับปนอ่อนหวาน แอบซ่อนความหรูหรา", enAdvice: "Mysterious charm coupled with sweet understated luxury", zhAdvice: "烟灰紫：神秘魅惑，温婉中不失高贵的法式格调。" },
+                { name: "Peach", hex: "#FFCBA4", thAdvice: "ใบหน้าแลดูสดชื่น สุขภาพผิวมีเลือดฝาดสุขภาพดี", enAdvice: "Yields a refreshed peach glow, makes you look lively and young", zhAdvice: "蜜桃粉：带来水蜜桃般的元气，衬得面颊白里透红。" }
+            ]
+        };
+
+        let currentActiveTryTab = 'warm';
+
+        function switchTryOnTab(tabName) {
+            currentActiveTryTab = tabName;
+            
+            // UI Tab Buttons Toggling
+            const tabs = ['warm', 'cool', 'neutral'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-try-${t}`);
+                if (!btn) return;
+                if (t === tabName) {
+                    btn.className = "py-2.5 text-xs font-semibold rounded-lg bg-white dark:bg-stone-700 shadow-sm transition-all focus:outline-none";
+                } else {
+                    btn.className = "py-2.5 text-xs font-semibold rounded-lg custom-text-muted hover:text-stone-950 transition-all focus:outline-none";
+                }
+            });
+
+            // Populate Try Swatches Grid
+            const grid = document.getElementById('try-swatches-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            tryOnPalettes[tabName].forEach((color, idx) => {
+                const swatch = document.createElement('button');
+                swatch.className = "color-swatch w-12 h-12 rounded-xl border custom-border shadow-sm relative active:scale-90 focus:outline-none";
+                swatch.style.backgroundColor = color.hex;
+                swatch.title = color.name;
+                swatch.onclick = () => {
+                    const advice = currentLang === 'th' ? color.thAdvice : currentLang === 'en' ? color.enAdvice : color.zhAdvice;
+                    updateModelColor(color.hex, color.name, advice);
+                };
+                grid.appendChild(swatch);
+            });
+
+            // Trigger click on first color automatically
+            const firstColor = tryOnPalettes[tabName][0];
+            const firstAdvice = currentLang === 'th' ? firstColor.thAdvice : currentLang === 'en' ? firstColor.enAdvice : firstColor.zhAdvice;
+            updateModelColor(firstColor.hex, firstColor.name, firstAdvice);
+        }
+
+        function updateModelColor(hexColor, name, suitabilityAdvice) {
+            // Fill garments
+            const garmentFills = document.querySelectorAll('.clothing-color-fill');
+            garmentFills.forEach(fill => {
+                fill.setAttribute('fill', hexColor);
+            });
+
+            // Selected Color Info Updates
+            const indicator = document.getElementById('selected-color-indicator');
+            if (indicator) indicator.style.backgroundColor = hexColor;
+
+            const nameLabel = document.getElementById('selected-color-name');
+            if (nameLabel) nameLabel.innerText = name;
+
+            const adviceLabel = document.getElementById('selected-color-advice');
+            if (adviceLabel) adviceLabel.innerText = suitabilityAdvice;
+
+            // Update badge text underneath model
+            const badge = document.getElementById('suitability-badge');
+            if (badge) {
+                badge.innerText = `${currentLang === 'th' ? 'ผลประเมิน' : currentLang === 'en' ? 'Result' : '评测结果'}: ${suitabilityAdvice}`;
+                
+                // Colorize badge dynamically
+                if (currentActiveTryTab === 'warm') {
+                    badge.className = "inline-block text-xs font-semibold px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300";
+                } else if (currentActiveTryTab === 'cool') {
+                    badge.className = "inline-block text-xs font-semibold px-4 py-1.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-950/40 dark:text-indigo-300";
+                } else {
+                    badge.className = "inline-block text-xs font-semibold px-4 py-1.5 rounded-full bg-stone-200 text-stone-850 dark:bg-stone-800 dark:text-stone-300";
+                }
+            }
+        }
+
+        // --- MODEL AVATAR SKIN & STYLES ---
+        function setPreviewSkin(skinHex) {
+            const face = document.getElementById('model-face');
+            const neck = document.getElementById('model-neck');
+            if (face) {
+                face.setAttribute('fill', skinHex);
+                face.style.fill = skinHex;
+            }
+            if (neck) {
+                neck.setAttribute('fill', skinHex);
+                neck.style.fill = skinHex;
+            }
+        }
+
+        function setHairStyle(styleId) {
+            const hairs = ['bob', 'long', 'pixie'];
+            hairs.forEach(h => {
+                const hairElem = document.getElementById(`hair-${h}`);
+                if (!hairElem) return;
+                if (h === styleId) {
+                    hairElem.classList.remove('hidden');
+                } else {
+                    hairElem.classList.add('hidden');
+                }
+            });
+        }
+
+        function setClothingStyle(styleId) {
+            const garments = ['tshirt', 'vneck', 'blazer', 'dress'];
+            garments.forEach(g => {
+                const item = document.getElementById(`clothing-${g}`);
+                if (!item) return;
+                if (g === styleId) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        function setJewelryStyle(jewelId) {
+            const jewels = ['gold', 'silver'];
+            jewels.forEach(j => {
+                const item = document.getElementById(`jewelry-${j}`);
+                if (!item) return;
+                if (j === jewelId) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        // --- INITIAL WEB LIFECYCLE ---
+        window.onload = function() {
+            setTheme('light');
+            changeLanguage('th');
+            selectBodyShape('hourglass');
+        };
+    </script>
+</body>
+</html>
